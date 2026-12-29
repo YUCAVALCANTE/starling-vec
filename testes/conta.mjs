@@ -4,6 +4,8 @@
 // 2) Quem não entra não baixa a biblioteca nem faz requisição de conta.
 // 3) "Entrar" carrega a biblioteca e leva ao login com PKCE, com a volta para o jogo.
 // 4) Com uma sessão guardada (como a de outro jogo), o jogo abre conectado, lê e grava o progresso na nuvem.
+// 5) Sem a tabela no banco, o jogo segue com o progresso no aparelho e sobe tudo quando a tabela passa a existir.
+// 6) Quem tem missões do Collie.dev misturadas (erro das primeiras horas no ar) fica só com as do Starling.
 // Uso: node testes/conta.mjs http://localhost:8765/   (servidor na raiz do repositório)
 import { createRequire } from 'module';
 import { createHash } from 'crypto';
@@ -35,7 +37,8 @@ ok(createHash('sha256').update(fs.readFileSync(lib)).digest('hex') === SHA256, `
 const { chromium } = require('playwright');
 const b = await chromium.launch();
 
-async function abrir(preparar) {
+// nuvem: { existe, dados } imita a tabela do jogo; sem a tabela, o banco responde 404 (PGRST205)
+async function abrir(preparar, nuvem = { existe: true, dados: null }) {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, locale: 'pt-BR' });
   const erros = [], pedidos = [];
   await ctx.route(SB + '/**', r => {
@@ -45,7 +48,12 @@ async function abrir(preparar) {
     if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
     if (u.includes('/auth/v1/settings')) return r.fulfill({ headers: cors, json: { external: { google: true, github: true, azure: false } } });
     if (u.includes('/auth/v1/authorize')) return r.fulfill({ contentType: 'text/html', body: '<p>login simulado</p>' });
-    if (u.includes(`/rest/v1/${TABELA}`)) return q.method() === 'GET' ? r.fulfill({ headers: cors, json: [] }) : r.fulfill({ status: 201, headers: cors });
+    if (u.includes(`/rest/v1/${TABELA}`)) {
+      if (!nuvem.existe) return r.fulfill({ status: 404, headers: cors, json: { code: 'PGRST205', message: `Could not find the table 'public.${TABELA}' in the schema cache` } });
+      if (q.method() === 'GET') return r.fulfill({ headers: cors, json: nuvem.dados ? [{ dados: nuvem.dados }] : [] });
+      nuvem.dados = [].concat(q.postDataJSON())[0].dados;
+      return r.fulfill({ status: 201, headers: cors });
+    }
     return r.fulfill({ status: 404, headers: cors, json: {} });
   });
   const p = await ctx.newPage();
@@ -80,16 +88,64 @@ async function abrir(preparar) {
   await ctx.close();
 }
 
+const agora = Math.floor(Date.now() / 1000), b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+const user = { id: '00000000-0000-4000-8000-000000000001', aud: 'authenticated', role: 'authenticated', email: 'teste@example.com', user_metadata: { full_name: 'Pessoa Teste' }, app_metadata: { provider: 'github' } };
+const sessao = { access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: user.id, role: 'authenticated', exp: agora + 3600 })}.teste`, refresh_token: 'teste', token_type: 'bearer', expires_in: 3600, expires_at: agora + 3600, user };
+
 // 4) sessão guardada
 {
-  const agora = Math.floor(Date.now() / 1000), b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
-  const user = { id: '00000000-0000-4000-8000-000000000001', aud: 'authenticated', role: 'authenticated', email: 'teste@example.com', user_metadata: { full_name: 'Pessoa Teste' }, app_metadata: { provider: 'github' } };
-  const sessao = { access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: user.id, role: 'authenticated', exp: agora + 3600 })}.teste`, refresh_token: 'teste', token_type: 'bearer', expires_in: 3600, expires_at: agora + 3600, user };
   const { ctx, p, erros, pedidos } = await abrir([([k, s]) => localStorage.setItem(k, s), [SESSAO, JSON.stringify(sessao)]]);
   const dentro = await p.locator('.conta-btn.dentro').first().waitFor({ timeout: 10000 }).then(() => true, () => false);
   ok(dentro, 'com sessão guardada, o jogo abre conectado');
   ok(pedidos.some(x => x.startsWith(`GET /rest/v1/${TABELA}`)), 'lê o progresso da nuvem');
   ok(pedidos.some(x => x.startsWith(`POST /rest/v1/${TABELA}`)), 'grava o progresso na nuvem');
+  ok(!erros.length, `sem erros na página: ${erros.join(' | ')}`);
+  await ctx.close();
+}
+
+const guardado = p => p.evaluate(() => JSON.parse(localStorage.getItem('starling-vec:v1')));
+const entrarCom = (dados, extra = {}) => [([k, s, d]) => { if (sessionStorage.semeado) return; sessionStorage.semeado = 1; localStorage.setItem(k, s); localStorage.setItem('starling-vec:v1', d); }, [SESSAO, JSON.stringify(sessao), JSON.stringify({ v: 1, ajustes: {}, licoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], xp: 0, ...extra, missoes: dados })]];
+const espera = async (cond, ms = 8000) => { for (let t = 0; t < ms; t += 100) { if (await cond()) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
+const feita = em => ({ etapas: { 0: { pista: 0, demo: false, em }, 1: { pista: 0, demo: false, em } }, transf: { pista: 0, demo: false, em }, concluida: true, concluidaEm: em, passo: 0, previsoes: {}, erros: [] });
+const COLLIE = Date.UTC(2026, 11, 29, 14), STARLING = Date.UTC(2026, 11, 30, 12);
+
+// 5) a tabela ainda não existe
+{
+  const nuvem = { existe: false, dados: null };
+  const { ctx, p, erros, pedidos } = await abrir(entrarCom({ m01a: feita(STARLING) }), nuvem);
+  await p.locator('.conta-btn.dentro').first().waitFor();
+  ok(await espera(() => pedidos.some(x => x.startsWith(`GET /rest/v1/${TABELA}`))), 'sem a tabela, o jogo tenta ler');
+  await p.waitForTimeout(600);
+  ok(!pedidos.some(x => x.startsWith('POST /rest/v1/progresso')), 'sem conseguir ler, não grava por cima de nada');
+  ok((await guardado(p)).missoes.m01a?.concluida === true, 'sem a tabela, o progresso continua no aparelho');
+  await p.locator('.conta-btn').first().click();
+  ok(/continua salvo neste aparelho/.test(await p.locator('dialog.conta').textContent()), 'a janela da conta avisa que está salvo só no aparelho');
+  await p.keyboard.press('Escape');
+  await p.goto(`${BASE}#/missao/m01b`);
+  ok(await p.locator('.foco-corpo').first().waitFor({ timeout: 8000 }).then(() => true, () => false), 'sem a tabela, a missão abre');
+  // a tabela passa a existir, já com progresso de outro aparelho: junta os dois
+  nuvem.existe = true; nuvem.dados = { v: 1, missoes: { m02a: feita(STARLING) } };
+  await p.goto(BASE); await p.reload();
+  ok(await espera(() => nuvem.dados.missoes.m01a?.concluida), 'com a tabela criada, o progresso do aparelho sobe');
+  ok(nuvem.dados.missoes.m02a?.concluida === true, 'e não apaga o que já estava na conta');
+  ok(!erros.length, `sem erros na página: ${erros.join(' | ')}`);
+  await ctx.close();
+}
+
+// 6) missões do Collie.dev misturadas
+{
+  const nuvem = { existe: true, dados: null };
+  const juntada = { ...feita(STARLING), concluidaEm: COLLIE }; // feita aqui, mas com a data de conclusão do Collie
+  const mistura = { m01a: feita(COLLIE), m01b: feita(STARLING), m01c: juntada, m02a: { ...feita(COLLIE), pulada: true }, 'projeto-final': { concluida: true, concluidaEm: COLLIE, nota: 90 } };
+  const { ctx, p, erros } = await abrir(entrarCom(mistura, { xp: 400, certificado: { codigo: 'CF-CLD-TESTE', nome: 'Pessoa' } }), nuvem);
+  ok(await espera(() => nuvem.dados), 'a conta recebe o progresso');
+  const m = nuvem.dados?.missoes || {}, g = await guardado(p);
+  ok(!m.m01a && !m['projeto-final'], 'o que é do Collie não vai para a tabela do Starling');
+  ok(m.m01b?.concluida && m.m01c?.concluida, 'o que foi feito no Starling fica');
+  ok(m.m02a?.pulada === true && !m.m02a.concluida, 'missão pulada continua liberada, sem contar como feita');
+  ok(!g.certificado, 'o certificado com código do Collie sai da tela do Starling');
+  ok(g.xp > 0 && g.xp < 400, `os pontos caem junto (${g.xp})`);
+  ok(await p.evaluate(() => JSON.parse(localStorage.getItem('starling-vec:antes-da-correcao'))?.missoes.m01a?.concluida === true), 'fica uma cópia do que havia antes no aparelho');
   ok(!erros.length, `sem erros na página: ${erros.join(' | ')}`);
   await ctx.close();
 }

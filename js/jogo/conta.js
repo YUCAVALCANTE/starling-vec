@@ -17,11 +17,14 @@ const NUVEM = {
   chave: 'sb_publishable_PSiSjHw3-xnuczAaKUvrOg_B0oe5wuR',
   provedores: ['google', 'github', 'azure'],
 };
-const TABELA = 'progresso_dev';
+// Tabela e código deste jogo no banco. Têm de ser os do supabase/esquema.sql (testes/esquema.mjs confere).
+const TABELA = 'progresso_vec';
+const JOGO = 'vec';
 // Mesma chave de sessão dos outros jogos (mesmo domínio): quem entrou lá já chega conectado aqui.
 const CHAVE_SESSAO = 'sb-mssudkzjvzbbdnlwnxso-auth-token';
 
-let sb = null, U = null, ativos = null, situacao = 'fora', envioT = null, aoMudar = () => {}, carregadoPara = null;
+let sb = null, U = null, ativos = null, situacao = 'fora', envioT = null, aoMudar = () => {}, carregadoPara = null, lido = false;
+// lido: o progresso da nuvem já foi lido e juntado nesta sessão. Sem isso, nada é gravado por cima dele.
 // situacao: 'fora' | 'carregando' | 'dentro' | 'erro'
 
 export const usuario = () => U;
@@ -79,15 +82,25 @@ async function entrou(ses) {
   carregadoPara = ses.user.id;
   U = ses.user; situacao = 'dentro';
   limparEndereco();
-  const { data, error } = await sb.from(TABELA).select('dados').eq('user_id', U.id).maybeSingle();
-  if (error) { situacao = 'erro'; aoMudar(); return; }
-  E.juntarProgresso(data?.dados);
+  lido = false;
+  E.separarDoCollie();
   await enviar();
   aoMudar();
 }
 
+// Lê a linha da pessoa e junta com o que está no aparelho. Se falhar, a próxima gravação tenta de novo.
+async function ler() {
+  const { data, error } = await sb.from(TABELA).select('dados').eq('user_id', U.id).maybeSingle();
+  if (error || !U) return false;
+  lido = true;
+  E.juntarProgresso(data?.dados);
+  return true;
+}
+
 async function enviar() {
   if (!sb || !U) return;
+  if (!lido && !await ler()) { if (situacao !== 'erro') { situacao = 'erro'; aoMudar(); } return; }
+  if (!U) return;
   const { error } = await sb.from(TABELA).upsert({ user_id: U.id, dados: E.progresso(), atualizado: new Date().toISOString() });
   const antes = situacao;
   situacao = error ? 'erro' : 'dentro';
@@ -167,7 +180,7 @@ export async function emitirCertificado(nome) {
   await enviar();
   let C;
   try { C = await carregarAjudanteCert(); } catch { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
-  const cert = await C.emitir(sb, 'dev', nome);
+  const cert = await C.emitir(sb, JOGO, nome);
   return { ...cert, qr: C.qrSvg(cert.codigo, { alt: L(`QR code para validar o certificado ${cert.codigo}`, `QR code to verify certificate ${cert.codigo}`) }) };
 }
 
