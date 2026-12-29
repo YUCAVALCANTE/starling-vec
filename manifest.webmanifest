@@ -1,0 +1,16 @@
+{
+  "name": "Starling.vec · Code Fauna",
+  "short_name": "Starling.vec",
+  "start_url": "/starling-vec/",
+  "scope": "/starling-vec/",
+  "display": "standalone",
+  "background_color": "#f6f3ea",
+  "theme_color": "#f6f3ea",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
