@@ -47,8 +47,8 @@ function mesaBusca() {
   async function procurar() {
     if (!sel.options.length) return; const meu = ++pedido;
     let M; try { M = await matriz(lingua); } catch { if (meu === pedido) semRede(); return; } if (meu !== pedido) return;
-    const i = +sel.value, v = vizinhos(M, i), alvo = i >= T.n ? null : T.textos[i];
-    limpar(saida).append(alvo ? h('p', { class: 'of-alvo' }, h('b', {}, tx(alvo.t)), ': ', tx(alvo.d)) : null,
+    const i = +sel.value, v = vizinhos(M, i), alvo = i >= T.n ? { t: T.consultas[i - T.n] } : T.textos[i];
+    limpar(saida).append(alvo ? h('p', { class: 'of-alvo' }, h('b', {}, tx(alvo.t)), alvo.d ? `: ${tx(alvo.d)}` : '') : null,
       h('ol', { class: 'of-lista' }, v.map(([d, j]) => { const x = T.textos[j]; return h('li', {}, h('span', { class: 'of-dist' }, traco(d), d.toFixed(3).replace('.', L(',', '.'))), h('span', {}, h('b', {}, tx(x.t)), ' ', h('small', {}, L(...JOGOS[x.j])), h('span', { class: 'of-def' }, tx(x.d)))); })),
       h('p', { class: 'small' }, L('Distância de cosseno: quanto menor, mais parecido para o modelo. O primeiro lugar sempre existe, mesmo quando nada no acervo responde.', 'Cosine distance: the smaller, the more alike to the model. There is always a first place, even when nothing in the collection answers.')));
   }
@@ -64,6 +64,8 @@ function mesaBusca() {
 function mesaMetodos() {
   const lugar = h('div', {}); let atual = METODOS[0].id;
   const grupo = h('div', { class: 'of-metodos', role: 'group', 'aria-label': L('Método', 'Method') }, METODOS.map(m => h('button', { type: 'button', class: 'of-met', 'aria-pressed': String(m.id === atual), onclick: () => { atual = m.id; grupo.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(METODOS[i].id === atual))); montar(); } }, L(...m.nome))));
+  const sobra = () => grupo.classList.toggle('tem-mais', grupo.scrollLeft + grupo.clientWidth < grupo.scrollWidth - 40);
+  grupo.addEventListener('scroll', sobra); new ResizeObserver(sobra).observe(grupo);
   function montar() {
     const m = METODOS.find(x => x.id === atual), bx = botao(L('Baixar o caderno (CSV)', 'Download the notebook (CSV)'), 'vazado mini', () => { baixar(`starling-vec-${m.id}.csv`, new Blob(['\ufeff', b.csv()], { type: 'text/csv;charset=utf-8' })); anunciar(L('Caderno baixado.', 'Notebook downloaded.')); }); bx.disabled = true;
     const b = bancada({ livre: true, lab: m.id, campos: m.campos, colunas: m.colunas, graf: m.graf, aoRodar: () => { bx.disabled = false; } });

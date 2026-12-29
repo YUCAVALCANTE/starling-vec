@@ -40,6 +40,7 @@ export function criarEditor({ codigo, rotulo, aoMudar, extra, comLacuna }) {
   area.addEventListener('input', mudou);
   area.addEventListener('scroll', () => { cores.scrollLeft = area.scrollLeft; sobra(); });
   new ResizeObserver(sobra).observe(area);
+  area.addEventListener('blur', () => { area.scrollLeft = 0; });
   area.addEventListener('keydown', e => {
     if (area.readOnly) return;
     if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.shiftKey) { // mantém o recuo da linha de cima

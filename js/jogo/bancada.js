@@ -9,7 +9,7 @@ const pct = x => { const v = x * 100; return `${(v > 0 && v < 1 || v > 99 && v <
 const num = x => x.toFixed(1).replace('.', L(',', '.'));
 export const MEDIDAS = {
   acerto: [() => L('Acerto', 'Recall'), pct], trabalho: [() => L('Trabalho', 'Work'), pct], descarte: [() => L('Descartadas sem medir', 'Discarded unmeasured'), pct],
-  memoria: [() => L('Memória dos vetores', 'Vector memory'), pct], razao: [() => L('Mais próxima ÷ mediana', 'Nearest ÷ median'), pct], espalha: [() => L('Espalhamento', 'Spread'), pct],
+  memoria: [() => L('Memória', 'Memory'), pct], razao: [() => L('Mais próxima ÷ mediana', 'Nearest ÷ median'), pct], espalha: [() => L('Espalhamento', 'Spread'), pct],
   dim: [() => L('Direções estimadas', 'Estimated directions'), num], de: [() => L('Menor das 8', 'Lowest of 8'), num], ate: [() => L('Maior das 8', 'Highest of 8'), num],
   ligacoes: [() => L('Ligações por texto', 'Links per text'), num], voltam: [() => L('Resultados que voltam', 'Results returned'), x => L(`${num(x)} de 5`, `${num(x)} of 5`)],
   antigas: [() => L('Acerto, assuntos antigos', 'Recall, old subjects'), pct], novas: [() => L('Acerto, assuntos novos', 'Recall, new subjects'), pct],
@@ -17,18 +17,20 @@ export const MEDIDAS = {
 let serie = 0;
 const cumpre = (r, m) => m.op === '>=' ? r[m.m] >= m.x - 1e-9 : r[m.m] <= m.x + 1e-9;
 
+// uma barra é uma pincelada de tinta, seca no topo; a imagem é cortada embaixo, na altura da barra
+const barra = (x, y, l, i) => s('image', { href: `img/barra-${i % 3}.webp`, x, y, width: l, height: 100 - y, preserveAspectRatio: 'xMidYMin slice' });
 export function desenho(tipo, rodadas, metas = []) {
   const u = rodadas[rodadas.length - 1]; if (!u) return null;
   if (tipo === 'hist') {
     const m = Math.max(...u.r.hist); return h('figure', { class: 'graf' }, s('svg', { viewBox: '0 0 260 120', role: 'img', 'aria-label': L(`Histograma das distâncias. A mais próxima fica a ${pct(u.r.razao)} da mediana.`, `Histogram of distances. The nearest sits at ${pct(u.r.razao)} of the median.`) },
-      u.r.hist.map((v, i) => s('rect', { x: 10 + i * 10, y: 100 - v / m * 90, width: 8.4, height: v / m * 90, class: 'barra' })), s('line', { x1: 8, x2: 252, y1: 100, y2: 100, class: 'eixo' }), s('line', { x1: 130, x2: 130, y1: 6, y2: 104, class: 'guia' }), s('text', { x: 10, y: 114 }, L('perto', 'near')), s('text', { x: 130, y: 114, 'text-anchor': 'middle' }, L('mediana', 'median')), s('text', { x: 250, y: 114, 'text-anchor': 'end' }, L('longe', 'far'))),
+      u.r.hist.map((v, i) => v ? barra(10 + i * 10, 100 - v / m * 90, 9.4, i) : null), s('line', { x1: 8, x2: 252, y1: 100, y2: 100, class: 'eixo' }), s('line', { x1: 130, x2: 130, y1: 6, y2: 104, class: 'guia' }), s('text', { x: 10, y: 114 }, L('perto', 'near')), s('text', { x: 130, y: 114, 'text-anchor': 'middle' }, L('mediana', 'median')), s('text', { x: 250, y: 114, 'text-anchor': 'end' }, L('longe', 'far'))),
     h('figcaption', { class: 'small' }, L('Distâncias da consulta a todo o bando, na última rodada.', 'Distances from the query to the whole flock, last run.')));
   }
-  const ex = tipo === 'memoria' ? 'memoria' : 'trabalho', X = v => 34 + Math.min(1.05, v) * 205, Y = v => 104 - v * 92, alvo = metas.find(m => m.m === 'acerto' && m.op === '>=');
-  return h('figure', { class: 'graf' }, s('svg', { viewBox: '0 0 260 130', role: 'img', 'aria-label': rodadas.map((r, i) => `${i + 1}: ${MEDIDAS.acerto[0]()} ${pct(r.r.acerto)}, ${MEDIDAS[ex][0]()} ${pct(r.r[ex])}`).join('; ') },
-    s('line', { x1: 34, x2: 252, y1: 104, y2: 104, class: 'eixo' }), s('line', { x1: 34, x2: 34, y1: 6, y2: 104, class: 'eixo' }), alvo ? s('line', { x1: 34, x2: 252, y1: Y(alvo.x), y2: Y(alvo.x), class: 'guia' }) : null,
-    [0, .5, 1].map(v => [s('text', { x: 30, y: Y(v) + 3, 'text-anchor': 'end' }, `${v * 100}%`), s('text', { x: X(v), y: 115, 'text-anchor': 'middle' }, `${v * 100}%`)]),
-    s('text', { x: 250, y: 127, 'text-anchor': 'end' }, `${MEDIDAS[ex][0]()} →`), s('text', { x: 38, y: 10 }, `↑ ${MEDIDAS.acerto[0]()}`),
+  const ex = tipo === 'memoria' ? 'memoria' : 'trabalho', X = v => 44 + Math.min(1.05, v) * 195, Y = v => 112 - v * 90, alvo = metas.find(m => m.m === 'acerto' && m.op === '>=');
+  return h('figure', { class: 'graf' }, s('svg', { viewBox: '0 0 260 138', role: 'img', 'aria-label': rodadas.map((r, i) => `${i + 1}: ${MEDIDAS.acerto[0]()} ${pct(r.r.acerto)}, ${MEDIDAS[ex][0]()} ${pct(r.r[ex])}`).join('; ') },
+    s('line', { x1: 32, x2: 254, y1: 112, y2: 112, class: 'eixo' }), s('line', { x1: 32, x2: 32, y1: 14, y2: 112, class: 'eixo' }), alvo ? s('line', { x1: 32, x2: 254, y1: Y(alvo.x), y2: Y(alvo.x), class: 'guia' }) : null,
+    [0, .5, 1].map(v => [s('text', { x: 28, y: Y(v) + 3, 'text-anchor': 'end' }, `${v * 100}%`), s('text', { x: X(v), y: 123, 'text-anchor': 'middle' }, `${v * 100}%`)]),
+    s('text', { x: 254, y: 134, 'text-anchor': 'end' }, `${MEDIDAS[ex][0]()} →`), s('text', { x: 6, y: 8 }, `↑ ${MEDIDAS.acerto[0]()}`),
     rodadas.map((r, i) => s('g', {}, s('circle', { cx: X(r.r[ex]), cy: Y(r.r.acerto), r: 6.6, class: i === rodadas.length - 1 ? 'ponto ultimo' : 'ponto' }), s('text', { x: X(r.r[ex]), y: Y(r.r.acerto) + 3, 'text-anchor': 'middle', class: 'pn' }, String(i + 1))))),
   h('figcaption', { class: 'small' }, L('Cada ponto é uma rodada. Bom é ficar no alto e à esquerda.', 'Each dot is a run. Up and to the left is better.')));
 }
@@ -48,8 +50,8 @@ export function bancada(ex) {
     limpar(metas).append((ex.metas || []).map(m => li(u && cumpre(u.r, m), m.t)), ex.cobrir ? li(!cobre().length, ex.cobrirTx) : null);
   }
   function mostrar() {
-    limpar(volta).append(h('div', { class: 'tab-rolagem', tabindex: '0', role: 'region', 'aria-label': L('Caderno de rodadas', 'Notebook of runs') }, h('table', { class: 'tab-papel bc-tab' }, h('caption', {}, L('Caderno', 'Notebook')), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '#'), ex.campos.map(c => h('th', { scope: 'col' }, tx(c.curto || c.rot))), ex.colunas.map(k => h('th', { scope: 'col', class: 'num' }, MEDIDAS[k][0]())))),
-      h('tbody', {}, rodadas.map((r, i) => h('tr', { class: i === rodadas.length - 1 ? 'ultima' : null }, h('th', { scope: 'row' }, String(i + 1)), ex.campos.map(c => h('td', {}, rot(c.id, r.v[c.id]))), ex.colunas.map(k => h('td', { class: 'num' }, MEDIDAS[k][1](r.r[k])))))))),
+    limpar(volta).append(h('div', { class: 'tab-rolagem', tabindex: '0', role: 'region', 'aria-label': L('Caderno de rodadas', 'Notebook of runs') }, h('table', { class: 'tab-papel bc-tab' + (ex.campos.length === 1 ? ' um-campo' : '') + (ex.campos.length + ex.colunas.length > 4 ? ' apertada' : '') }, h('caption', {}, L('Caderno', 'Notebook')), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, '#'), ex.campos.map(c => h('th', { scope: 'col' }, tx(c.curto || c.rot))), ex.colunas.map(k => h('th', { scope: 'col', class: 'num' }, MEDIDAS[k][0]())))),
+      h('tbody', {}, rodadas.map((r, i) => h('tr', { class: i === rodadas.length - 1 ? 'ultima' : null }, h('th', { scope: 'row' }, String(i + 1)), ex.campos.map(c => h('td', { 'data-rot': tx(c.curto || c.rot), class: rot(c.id, r.v[c.id]).length > 7 ? 'larga' : null }, rot(c.id, r.v[c.id]))), ex.colunas.map(k => h('td', { class: 'num', 'data-rot': MEDIDAS[k][0]() }, MEDIDAS[k][1](r.r[k])))))))),
       ex.graf ? desenho(ex.graf, rodadas, ex.metas) : null,
       ex.prever && previu != null ? h('p', { class: 'bc-previu' }, h('b', {}, previu === ex.prever.certa ? L('Sua previsão bateu. ', 'Your prediction held. ') : L('Não foi o que você previu. ', 'Not what you predicted. ')), rico(ex.prever.fim, 'span')) : null);
   }

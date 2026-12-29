@@ -42,6 +42,19 @@ def caixa(n):
     if n == 'btn-tinta':  # cor única, igual ao fundo do botão no CSS; só a borda é irregular
         a = np.clip(1-np.exp(-s.D*2.2), 0, 1); grava(np.ones((s.H, s.W, 3))*hexa('#1e1c1e'), f'{IMG}/{n}.webp', np.clip(a*1.12, 0, 1), 92, (400, 240)); return
     salva(s, n, 400, 240, 88)
+def pincelada(_):
+    """O botão cheio é uma pincelada só, cortada em entrada, meio e saída: as três fatias saem do mesmo desenho e se sobrepõem, sem fresta."""
+    W, H, k = 300, 60, 4; h, w = H*k, W*k; yy, xx = np.mgrid[0:h, 0:w]/k; on = lambda sd, e: (np.interp(np.arange(w)/k, np.linspace(0, W, e), np.random.default_rng(sd).random(e))-.5)
+    cima, baixo = 3.5+2.6*on(1, 26), H-3.8+2.6*on(2, 22); cx = 21; r_ = 27
+    a = suave(-.5, .5, yy-cima)*suave(-.5, .5, baixo-yy); esq = np.where(xx < cx, np.hypot((xx-cx)/19.5, (yy-H/2+1)/27.5)-1-.05*np.sin(yy*.5), -1); a *= suave(-.03, .03, -esq)
+    cer = nd.gaussian_filter1d(np.random.default_rng(5).random(h), 2.2*k/2); cer = (cer-cer.min())/(cer.max()-cer.min()); arco = 16*np.abs((np.arange(h)/k-H/2)/(H/2))**2.4; fim = W-3-arco-20*cer; a *= suave(-.7, .7, fim[:, None]-xx)
+    fio = nd.gaussian_filter1d(np.random.default_rng(8).random(h), 1.1*k/2); fio = (fio-fio.min())/(fio.max()-fio.min()); a *= 1-suave(.60, .74, fio)[:, None]*suave(W-40, W-14, xx)*.9
+    im = Image.fromarray((np.dstack([np.ones((h, w, 3))*hexa('#1e1c1e'), np.clip(a, 0, 1)])*255).astype(np.uint8)).resize((W*3, H*3), Image.LANCZOS)
+    for n, x0, x1 in (('ini', 0, 40), ('meio', 40, 250), ('fim', 250, 300)): im.crop((x0*3, 0, x1*3, H*3)).save(f'{IMG}/btn-{n}.webp', lossless=True)
+    s = Papel(240, 80, 2, None, 9); s.mancha([(5,6,1),(120,4),(235,6,1),(237,40),(235,74,1),(120,76),(5,75,1),(3,40)], 1.9, .5, 1.4, .45, borda=.25); s.reserva(Lx([(12,12,1),(228,11,1),(229,68,1),(11,69,1)], '#000', 1.6, fechada=True, n=2), .75, .3); salva(s, 'carimbo', 480, 160, 88)
+def barra(n):
+    """Uma barra do histograma: pincelada de baixo para cima, seca no topo. A tela mostra só o começo dela, na largura da barra."""
+    s = Papel(60, 640, 2, None, 21+n); s.traco([(30,652,1),(29+n,330,1),(31-n,120,1),(30,7,.9)], 48, 1.25, .5, .6); salva(s, f'barra-{n}', 60, 640, 84)
 def vareta(_):
     """A vareta de madeira que segura o rolo: três fatias na horizontal."""
     s = Papel(600, 44, 2, None, 4); y = 22
@@ -55,20 +68,20 @@ def papel(_):
     f = (tile(9, 1)-.5)*.035+(tile(120, 2)-.5)*.05; im = hexa('#efe9da')*(1+f[..., None]); r = random.Random(3)
     fib = raster(W, H, ''.join(Lx([(x,y),(x+r.uniform(-30,30),y+r.uniform(-14,14)),(x+r.uniform(-60,60),y+r.uniform(-30,30))], '#8a7f68', r.uniform(.6,1.3), f'opacity="{r.uniform(.12,.4):.2f}"') for x, y in ((r.uniform(70,830), r.uniform(50,850)) for _ in range(110))), 1); grava(im*(1-fib[..., 3:]*.5)+fib[..., :3]*fib[..., 3:]*.5, f'{IMG}/papel.webp', q=72)
 def ato(n):
-    """Paisagem comprida, bem diluída, atrás das cenas de cada ato."""
-    W, H = 1240, 420; s = Papel(W, H, 1.3, None, 40+n); r = random.Random(n)
+    """O chão de cada parte: uma faixa comprida e diluída no pé do rolo, sem texto nem cena por cima."""
+    W, H = 1240, 170; s = Papel(W, H, 1.3, None, 40+n)
     if n == 1:
-        s.traco([(-20,330,.5),(300,300,1),(720,326,.9),(1260,290,.4)], 60, .22, .55, 4, seed=3); s.traco([(100,380,.4),(520,368,1),(1180,384,.3)], 26, .16, .5, 4); [capim(s, x, 340, 8, h_, x, .5, 6) for x, h_ in ((60,170),(620,90),(1170,190))]; morro(s, [(-20,250),(180,170),(380,220),(600,140),(860,214),(1080,150),(1260,230)], 330, .13, 3)
-    if n == 2:
-        morro(s, [(-40,250),(140,150),(300,60),(430,150),(640,210),(800,90),(960,30),(1110,140),(1280,220)], 340, .24, 4); morro(s, [(-40,340),(220,250),(460,310),(720,240),(980,300),(1280,250)], 420, .22, 8); [s.mancha([(x,y-8),(x+200,y-16),(x+420,y-6),(x+400,y+12),(x+20,y+12)], .06, 9, 5, .4, borda=0) for x, y in ((40,240),(560,200),(800,280))]
+        morro(s, [(-20,96),(220,60),(430,92),(680,50),(900,88),(1100,58),(1260,92)], 170, .16, 3); s.traco([(-20,140,.6),(500,126,1),(1260,140,.5)], 22, .4, .5, 3, seed=3); [capim(s, x, 140, 8, h_, x, .7, 6) for x, h_ in ((90,110),(660,56),(1150,120))]
+    if n == 2: morro(s, [(-40,110),(140,50),(300,84),(430,40),(640,96),(800,46),(960,20),(1110,70),(1280,100)], 170, .3, 4); morro(s, [(-40,140),(220,96),(460,130),(720,100),(980,128),(1280,104)], 200, .3, 8)
     if n == 3:
-        f = lambda X, Y: np.exp(-((Y-(170+80*np.sin(X/170.)))/(26+22*np.sin(X/97.)**2))**2)*.9; B = bando(f, 1100, -10, 20, 1250, 330, 8, (3, 7), lambda x, y: math.degrees(math.atan2(80/170*math.cos(x/170.), 1)), (.2, .7)); s.risca(''.join(ave(*b) for b in B), .42, .4); s.traco([(-20,392,.3),(600,372,1),(1260,390,.3)], 30, .22, .55, 3)
+        f = lambda X, Y: np.exp(-((Y-(72+26*np.sin(X/150.)))/(11+12*np.sin(X/97.)**2))**2)*suave(40, 200, X)*(1-suave(1040, 1200, X)); B = bando(f, 900, 30, 10, 1210, 130, 8, (3, 7), lambda x, y: math.degrees(math.atan2(26/150*math.cos(x/150.), 1)), (.3, .9)); s.risca(''.join(ave(*b) for b in B), .8, .4); s.traco([(-20,150,.4),(600,140,1),(1260,150,.4)], 18, .35, .5, 3)
     if n == 4:
-        for x, a in ((60,390),(110,330),(1130,370),(1190,400),(610,300)):
-            s.traco([(x,410,.9),(x+12,410-a*.5,.8),(x+26,410-a,.6)], 12, .34, .3, .6)
-            for j in range(5): y = 410-a*(.35+.14*j); sg = 1 if j % 2 else -1; s.traco([(x+16,y,.3),(x+16+sg*30,y+4,1),(x+16+sg*70,y+24,.05)], 18, .36, .25, .5)
-        s.traco([(-20,404,.6),(640,392,1),(1260,406,.4)], 26, .25, .5, 3)
-    m = moldura_viva(s, 60); limpa(s, m); salva(s, f'ato-{n}', 1240, 420, 70)
+        s.traco([(-20,146,.6),(640,136,1),(1260,146,.5)], 20, .4, .5, 3)
+        for x, sg in ((120,1),(210,-1),(1040,1),(1130,-1)):
+            haste = lambda y: x+sg*(6*(148-y)/62 if y > 86 else 6+12*(86-y)/52); s.traco([(x-26,150,.1),(x-8,143,.9),(x+10,143,.9),(x+28,150,.1)], 9, .7, .2, .6); capim(s, x, 148, 5, 24, x, .7, 5)
+            s.traco([(x,148,1),(x+6*sg,86,.8),(x+18*sg,34,.4)], 8, .7, .2, .5)
+            for j in range(4): y = 112-j*24; g_ = 1 if j % 2 else -1; u = haste(y); s.traco([(u-g_*2,y+1,.5),(u+g_*20,y-2,1),(u+g_*50,y+12,.05)], 13, .7, .2, .4)
+    yy = np.mgrid[0:s.H, 0:s.W][0]/s.k; limpa(s, suave(0, 14, yy)*suave(0, 26, H-yy)); salva(s, f'ato-{n}', 1240, 170, 74)
 # selos: carimbo quadrado de tinta, com o desenho em papel
 def icone(s, n):
     """Desenho do selo em volta de 0,0 (raio 46), em SVG preto para virar reserva."""
@@ -108,10 +121,11 @@ def logo(_):
 def bando_(_):
     """O murmúrio da abertura: atravessa a página inteira, com a consulta e as sete vizinhas em vermelho."""
     W, H = 1500, 620; s = Papel(W, H, 1.2, None, 12); qx, qy = 905, 330
-    morro(s, [(-60,560),(120,500),(300,455),(470,500),(660,440),(860,500),(1080,430),(1300,486),(1560,440)], 640, .17, 3); morro(s, [(-60,610),(240,560),(520,590),(820,545),(1120,585),(1560,530)], 660, .2, 6)
+    morro(s, [(-60,560),(120,500),(300,600),(470,620),(690,606),(850,520),(1080,430),(1300,486),(1560,440)], 640, .17, 3); morro(s, [(-60,610),(240,620),(560,630),(740,606),(900,556),(1120,585),(1560,530)], 660, .2, 6)
+    s.D *= suave(600, 800, (np.mgrid[0:s.H, 0:s.W]/s.k)[1])  # os morros começam à direita do texto
     c = lambda X: 84+20*np.sin((X-1000)/95.)+112*np.exp(-((X-880)/135.)**2)  # mergulha até a consulta e sobe, deixando o céu livre para o Starling
     f = lambda X, Y: np.exp(-((Y-c(X))/(24+20*np.exp(-((X-880)/120.)**2)+24*np.exp(-((X-1240)/150.)**2)+10*np.exp(-((X-720)/90.)**2)))**2)*suave(640, 780, X)*(1-suave(1430, 1500, X)*.8)
-    ru = lambda a, b: math.degrees(math.atan2(float(c(a+2)-c(a-2)), 4))+180; livre = lambda B, d_: [b for b in B if math.hypot(b[0]-qx, b[1]-qy) > d_ and (b[0] > 790 or b[1] < 250)]
+    ru = lambda a, b: math.degrees(math.atan2(float(c(a+2)-c(a-2)), 4))+180; livre = lambda B, d_: [b for b in B if math.hypot(b[0]-qx, b[1]-qy) > d_ and (b[0] > 790 or b[1] < 250) and not (b[0] > 960 and b[1] > 262)]
     s.risca(''.join(ave(*b) for b in livre(bando(f, 2100, 640, 10, 1500, 480, 3, (3, 6), ru, (.18, .5)), 104)), 1.1, .5); s.risca(''.join(ave(*b) for b in livre(bando(lambda a, b: f(a, b)**1.6, 1150, 660, 10, 1500, 480, 9, (5, 10), ru, (.6, 1))+bando(lambda a, b: .4*(b < 440), 55, 700, 20, 1480, 440, 4, (4, 7.5), ru, (.4, .8)), 108)), 1.9, .25)
     v = [(qx+D*math.cos(math.radians(a)), qy+D*math.sin(math.radians(a))) for a, D in ((-172,76),(-146,92),(-120,72),(-94,94),(-68,72),(-42,92),(-14,76))]
     s.risca(''.join(f'<path d="M{qx+(x-qx)*.36:.1f} {qy+(y-qy)*.36:.1f}L{qx+(x-qx)*.82:.1f} {qy+(y-qy)*.82:.1f}" stroke="#000" stroke-width="1.8"/>' for x, y in v), .9, .2, True); s.reserva(''.join(el(x, y, 11, 9) for x, y in v), 1, .3)
@@ -128,7 +142,7 @@ def og(_):
 def icones(_):
     s = Papel(232, 232, 4.5, (0, 28, 232, 232), 3); starling(s, 14, 0, 1.0, False); r_, al = s.seca(alfa=True); c = hexa('#f6f3ea')*(1-al[..., None])+r_*al[..., None]; im = Image.fromarray((np.clip(c, 0, 1)*255).astype(np.uint8))
     for n, t in (('icone-512', 512), ('icone-192', 192), ('apple-touch-icon', 180), ('favicon-32', 32)): im.resize((t, t), Image.LANCZOS).save(f'{IMG}/{n}.png', optimize=True)
-T = {'corpo': (corpo, ['normal', 'pisca', 'feliz', 'preocupa', 'garca', 'tico']), 'retrato': (retrato, [('starling', ''), ('starling', 'feliz'), ('starling', 'preocupa'), ('garca', ''), ('tico', '')]), 'caixa': (caixa, ['cx-linha', 'cx-forte', 'cx-certa', 'cx-errada', 'cx-pontos', 'btn-tinta', 'btn-linha']), 'vareta': (vareta, [0]), 'papel': (papel, [0]), 'ato': (ato, [1, 2, 3, 4]), 'selo': (selo, SELOS), 'mesa': (mesa, 'diario revisao oficina conquistas estorninho certificado'.split()), 'logo': (logo, [0]), 'icones': (icones, [0]), 'bando': (bando_, [0]), 'og': (og, [0])}
+T = {'barra': (barra, [0, 1, 2]), 'pincelada': (pincelada, [0]), 'corpo': (corpo, ['normal', 'pisca', 'feliz', 'preocupa', 'garca', 'tico']), 'retrato': (retrato, [('starling', ''), ('starling', 'feliz'), ('starling', 'preocupa'), ('garca', ''), ('tico', '')]), 'caixa': (caixa, ['cx-linha', 'cx-forte', 'cx-certa', 'cx-errada', 'cx-pontos', 'btn-linha']), 'vareta': (vareta, [0]), 'papel': (papel, [0]), 'ato': (ato, [1, 2, 3, 4]), 'selo': (selo, SELOS), 'mesa': (mesa, 'diario revisao oficina conquistas estorninho certificado'.split()), 'logo': (logo, [0]), 'icones': (icones, [0]), 'bando': (bando_, [0]), 'og': (og, [0])}
 if __name__ == '__main__':
     with ProcessPoolExecutor(4) as ex:
         F_ = [ex.submit(T[k][0], a) for k in (sys.argv[1:] or [k for k in T if k != 'og']) for a in T[k][1]]; [f.result() for f in F_]
