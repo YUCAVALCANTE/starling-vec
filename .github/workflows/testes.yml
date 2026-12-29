@@ -32,6 +32,8 @@ jobs:
         run: for f in manifest.webmanifest docs/github/ruleset-starling-vec.json conteudo/jogo.json conteudo/site.json; do python3 -m json.tool "$f" > /dev/null; done
       - name: Textos nos dois idiomas
         run: node --experimental-default-type=module testes/textos.mjs
+      - name: Tabela, código e certificado iguais aos do esquema.sql
+        run: node testes/esquema.mjs
       - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
         # As páginas carregam /code-fauna/js/medicao.js, servido pelo hub em produção.
         # Aqui o servidor local serve só este repositório, então criamos um arquivo vazio no mesmo caminho.
