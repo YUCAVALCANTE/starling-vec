@@ -1,0 +1,47 @@
+name: Testes
+
+# Roda em todo pull request e na main: arquivos gerados em dia, todo o Python do conteúdo, sintaxe, e o jogo inteiro no Chromium
+# (36 missões com o Python rodando, projeto, conta com Supabase simulado e acessibilidade no computador, no iPhone e em 320 px).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conteudo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Arquivos gerados em dia, respostas bem distribuídas, código e bancadas que rodam
+        run: |
+          python3 -m pip install --quiet --break-system-packages numpy==2.0.2
+          python3 ferramentas/gerar_conteudo.py --conferir
+          python3 ferramentas/gerar_paginas.py --conferir
+          python3 ferramentas/conferir_respostas.py
+          python3 ferramentas/conferir_codigo.py
+          node ferramentas/conferir_bancadas.mjs
+      - name: Sintaxe do JavaScript
+        run: for f in js/*.js js/jogo/*.js testes/*.mjs; do node --experimental-default-type=module --check "$f"; done
+      - name: Manifest, ruleset e conteúdo são JSON válido
+        run: for f in manifest.webmanifest docs/github/ruleset-starling-vec.json conteudo/jogo.json conteudo/site.json; do python3 -m json.tool "$f" > /dev/null; done
+      - name: Textos nos dois idiomas
+        run: node --experimental-default-type=module testes/textos.mjs
+      - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
+        # As páginas carregam /code-fauna/js/medicao.js, servido pelo hub em produção.
+        # Aqui o servidor local serve só este repositório, então criamos um arquivo vazio no mesmo caminho.
+        run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+      - name: Jogo no navegador
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node testes/jogo.mjs http://localhost:8765/
+          node testes/conta.mjs http://localhost:8765/
+          node testes/acessibilidade.mjs http://localhost:8765/

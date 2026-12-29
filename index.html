@@ -3,522 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Gerado por scripts/gerar.py a partir de conteudo/. Não edite à mão. -->
-<title>Curso de bancos vetoriais grátis em forma de jogo · Starling.vec</title>
-<meta name="description" content="Ementa de um jogo grátis para aprender bancos vetoriais: 12 mundos de distâncias, representações, dimensionalidade, índices, compressão e avaliação de busca. Em desenho, em português e inglês.">
-<meta name="theme-color" content="#f6f3ea">
-<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Curso de banco de dados vetorial, grátis · Starling.vec</title>
+<meta name="description" content="Entenda bancos de dados vetoriais por dentro: embeddings, distâncias, HNSW, IVF, quantização e pgvector. Jogo gratuito, em português e inglês.">
+<meta name="theme-color" content="#efe9da">
 <link rel="canonical" href="https://yucavalcante.com/starling-vec/">
 <link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/starling-vec/">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Code Fauna">
-<meta property="og:title" content="Curso de bancos vetoriais grátis em forma de jogo · Starling.vec">
-<meta property="og:description" content="Ementa de um jogo grátis para aprender bancos vetoriais: 12 mundos de distâncias, representações, dimensionalidade, índices, compressão e avaliação de busca. Em desenho, em português e inglês.">
+<meta property="og:title" content="Curso de banco de dados vetorial, grátis · Starling.vec">
+<meta property="og:description" content="Entenda bancos de dados vetoriais por dentro: embeddings, distâncias, HNSW, IVF, quantização e pgvector. Jogo gratuito, em português e inglês.">
 <meta property="og:url" content="https://yucavalcante.com/starling-vec/">
-<meta property="og:image" content="https://yucavalcante.com/starling-vec/img/capa.png">
+<meta property="og:image" content="https://yucavalcante.com/starling-vec/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=1">
-<link rel="stylesheet" href="css/tema.css?v=1">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "Course",
- "name": "Curso de bancos vetoriais grátis em forma de jogo · Starling.vec",
- "description": "Ementa de um jogo grátis para aprender bancos vetoriais: 12 mundos de distâncias, representações, dimensionalidade, índices, compressão e avaliação de busca. Em desenho, em português e inglês.",
- "url": "https://yucavalcante.com/starling-vec/",
- "inLanguage": [
-  "pt-BR",
-  "en"
- ],
- "isAccessibleForFree": true,
- "educationalLevel": "Intermediário",
- "teaches": [
-  "bancos vetoriais",
-  "busca por semelhança",
-  "métricas de distância",
-  "dimensionalidade intrínseca",
-  "busca aproximada",
-  "HNSW",
-  "quantização",
-  "avaliação de busca"
- ],
- "image": "https://yucavalcante.com/starling-vec/img/capa.png",
- "provider": {
-  "@type": "Organization",
-  "name": "Code Fauna",
-  "url": "https://yucavalcante.com/code-fauna/"
- },
- "author": {
-  "@type": "Person",
-  "name": "Yury Cavalcante",
-  "url": "https://yucavalcante.com/"
- },
- "offers": {
-  "@type": "Offer",
-  "price": 0,
-  "priceCurrency": "BRL",
-  "category": "Free"
- },
- "syllabusSections": [
-  {
-   "@type": "Syllabus",
-   "name": "Mundo 1: Primeiro traço",
-   "description": "Vetor, coordenada e representação; textos e imagens como números; vizinho mais próximo"
-  },
-  {
-   "@type": "Syllabus",
-   "name": "Mundo 2: Réguas",
-   "description": "Distância euclidiana, Manhattan, produto interno, cosseno e normalização"
-  },
-  {
-   "@type": "Syllabus",
-   "name": "Mundo 3: Sentido",
-   "description": "De onde vêm as representações: modelo, idioma, tamanho do trecho, viés e versão"
-  },
-  {
-   "@type": "Syllabus",
-   "name": "Mundo 4: Névoa",
-   "description": "Volume, espaços vazios, concentração de distâncias e intuição que falha"
-  },
-  {
-   "@type": "Syllabus",
-   "name": "Mundo 5: Papel dobrado",
-   "description": "Dimensionalidade intrínseca, hipótese da variedade, estimativas e ruído"
-  },
-  {
-   "@type": "Syllabus",
-   "name": "Mundo 6: Sombra",
-   "description": "Projeção, componentes principais, projeção aleatória e mapas em duas dimensões"
-  },
-  {
-   "@type": "Syllabus",
-   "name": "Mundo 7: Triângulo",
-   "description": "Espaços métricos, desigualdade triangular, referências, poda e árvores"
-  },
-  {
-   "@type": "Syllabus",
-   "name": "Mundo 8: Regiões",
-   "description": "Agrupar para buscar, número de grupos, quantos visitar e bordas"
-  },
-  {
-   "@type": "Syllabus",
-   "name": "Mundo 9: Caminhos",
-   "description": "Grafos de vizinhança: camadas, entrada, construção, ordem de inserção e becos"
-  },
-  {
-   "@type": "Syllabus",
-   "name": "Mundo 10: Tinta rala",
-   "description": "Compressão de vetores, precisão menor, códigos e reordenação com o vetor completo"
-  },
-  {
-   "@type": "Syllabus",
-   "name": "Mundo 11: Estações",
-   "description": "Filtro, inserção, remoção, avaliação, consultas difíceis, custo, privacidade e licença dos textos"
-  },
-  {
-   "@type": "Syllabus",
-   "name": "Mundo 12: Revoada",
-   "description": "Projeto final: busca em textos reais, do vetor à decisão"
-  }
- ]
-}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Starling.vec · Curso de bancos de dados vetoriais", "url": "https://yucavalcante.com/starling-vec/", "image": "https://yucavalcante.com/starling-vec/img/og.jpg", "description": "O que é um banco de dados vetorial e como a busca por sentido funciona por dentro: vetores e embeddings, distâncias, índices IVF e HNSW, quantização, filtros, pgvector e avaliação de recall.", "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": true, "educationalLevel": "Intermediário", "coursePrerequisites": "Python básico: variáveis, listas e funções. Um pouco de SQL ajuda.", "teaches": ["bancos de dados vetoriais", "embeddings", "busca por semelhança", "distância de cosseno e euclidiana", "dimensionalidade intrínseca", "índices IVF e HNSW", "quantização", "pgvector", "avaliação de busca"], "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}, "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT16H"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"}, "syllabusSections": [{"@type": "Syllabus", "name": "Mundo 1 · Primeiro traço", "description": "O que é um banco vetorial e o que ele responde"}, {"@type": "Syllabus", "name": "Mundo 2 · Réguas", "description": "Distância euclidiana, Manhattan, cosseno e produto interno"}, {"@type": "Syllabus", "name": "Mundo 3 · Sentido", "description": "De onde vêm os vetores: modelo, idioma e trecho"}, {"@type": "Syllabus", "name": "Mundo 4 · Névoa", "description": "Por que 384 dimensões enganam a intuição"}, {"@type": "Syllabus", "name": "Mundo 5 · Papel dobrado", "description": "Quantas direções os dados usam de verdade"}, {"@type": "Syllabus", "name": "Mundo 6 · Sombra", "description": "Encurtar vetores e desconfiar de mapa bonito"}, {"@type": "Syllabus", "name": "Mundo 7 · Triângulo", "description": "Descartar sem medir, com garantia"}, {"@type": "Syllabus", "name": "Mundo 8 · Regiões", "description": "Índice por grupos (IVF) e a vizinha da borda"}, {"@type": "Syllabus", "name": "Mundo 9 · Caminhos", "description": "Índice em grafo (HNSW), saltos e becos"}, {"@type": "Syllabus", "name": "Mundo 10 · Tinta rala", "description": "Vetores menores: quantização e reordenação"}, {"@type": "Syllabus", "name": "Mundo 11 · Estações", "description": "Filtro, entrada e saída de dados, avaliação"}, {"@type": "Syllabus", "name": "Mundo 12 · Revoada", "description": "Busca híbrida, escolha do banco e entrega"}]}</script>
+<link rel="preload" href="fontes/cormorant-garamond-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/jogo.css?v=1">
+<link rel="preload" href="img/logo.webp" as="image"><link rel="preload" href="img/bando.webp" as="image"><link rel="preload" href="img/starling.webp" as="image"><link rel="modulepreload" href="js/jogo/app.js">
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
-<body data-titulo-pt="Curso de bancos vetoriais grátis em forma de jogo · Starling.vec" data-titulo-en="Free vector database course as a game · Starling.vec" class="lado-esquerda">
-<a class="skip" href="#principal"><span data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</span></a>
-
-<header class="topo">
-  <div class="topo-in">
-    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-tx" aria-hidden="true"> Code Fauna</span></a>
-    <a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="32" height="32"><span>Starling<b>.vec</b></span></a>
-    <nav aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections"><a href="#jornada"><span data-pt="Jornada" data-en="Journey">Jornada</span></a><a href="#missao"><span data-pt="Missão" data-en="Mission">Missão</span></a><a href="#personagens"><span data-pt="Personagens" data-en="Characters">Personagens</span></a><a href="#projeto"><span data-pt="Projeto" data-en="Project">Projeto</span></a></nav>
-    <div class="ajustes">
-      <button type="button" class="ajuste" data-ajuste="movimento" aria-pressed="false" aria-label="Pausar animações" data-aria-pt="Pausar animações" data-aria-en="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
-      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true">PT</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
-    </div>
+<body>
+<a class="pular" href="#app">Pular para o conteúdo / Skip to content</a>
+<header id="topo" class="topo"></header>
+<main id="app" tabindex="-1">
+  <div class="carregando">
+    <h1>Starling.vec: curso gratuito de bancos de dados vetoriais</h1>
+    <p>Um banco de dados vetorial guarda textos, imagens ou sons como listas de números e acha os que têm sentido parecido. Com o Starling, um estorninho de tinta, você descobre como essa busca funciona por dentro, onde ela erra e como escolher uma. São 12 mundos, 36 missões, um projeto final e certificado gratuito, em português e inglês, sem instalar nada.</p>
+    <p>Desenrolando o papel…</p>
+    <ol>
+      <li><a href="aulas/01/">Primeiro traço: O que é um banco vetorial e o que ele responde</a> Procurar sem a palavra certa; O endereço da ave; Perto não é verdade</li>
+      <li><a href="aulas/02/">Réguas: Distância euclidiana, Manhattan, cosseno e produto interno</a> Voar ou andar pelas ruas; A direção do voo; Todos com o mesmo comprimento</li>
+      <li><a href="aulas/03/">Sentido: De onde vêm os vetores: modelo, idioma e trecho</a> Quem escreve os números; Trecho grande, trecho pequeno; O vizinho absurdo</li>
+      <li><a href="aulas/04/">Névoa: Por que 384 dimensões enganam a intuição</a> Quase tudo fica na borda; Todos parecem longe; A folha dentro da névoa</li>
+      <li><a href="aulas/05/">Papel dobrado: Quantas direções os dados usam de verdade</a> O papel e o quarto; Dobrar o raio e contar; Um número que não para quieto</li>
+      <li><a href="aulas/06/">Sombra: Encurtar vetores e desconfiar de mapa bonito</a> O bando e a sua sombra; Escolher o lado da luz; O mapa bonito</li>
+      <li><a href="aulas/07/">Triângulo: Descartar sem medir, com garantia</a> Descartar sem medir; Uma busca que pula; Quando a vara não ajuda</li>
+      <li><a href="aulas/08/">Regiões: Índice por grupos (IVF) e a vizinha da borda</a> A vizinha do outro lado da linha; Abrir as gavetas certas; O preço de cada vizinha</li>
+      <li><a href="aulas/09/">Caminhos: Índice em grafo (HNSW), saltos e becos</a> De vizinha em vizinha; A lista no bolso; Pontes custam papel</li>
+      <li><a href="aulas/10/">Tinta rala: Vetores menores: quantização e reordenação</a> Quanto pesa um bando; Arredondar cada gota; Rascunho e tinta fina</li>
+      <li><a href="aulas/11/">Estações: Filtro, entrada e saída de dados, avaliação</a> Só os textos deste assunto; Chegou um bando novo; Rápida, certa e inútil</li>
+      <li><a href="aulas/12/">Revoada: Busca híbrida, escolha do banco e entrega</a> Precisa mesmo de um banco vetorial?; Duas listas, um bando; Do caderno ao banco</li>
+    </ol>
+    <p><a href="ementa/">Ver a ementa completa</a></p>
   </div>
-</header>
-
-<main id="principal">
-  <section class="cena" id="inicio" aria-labelledby="titulo">
-    <div class="cena-arte com-recorte" style="--cel-ar:640/780;--cel-l:225.00%;--cel-x:-118.75%;--cel-y:-7.69%"><svg viewBox="0 0 1440 860" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="cena-t" ><title id="cena-t">Pintura com tinta preta e água: o estorninho Starling pousado num galho olha para um bando de milhares de aves; uma delas está em vermelho, ligada às sete vizinhas mais próximas</title><image href="img/arte/cena.webp" width="1440" height="860" preserveAspectRatio="none"/></svg></div>
-    <div class="wrap cena-in">
-      <div class="hero-txt">
-        <p class="kicker"><a href="/code-fauna/">Code Fauna</a> / <span data-pt="Bancos vetoriais e geometria dos dados" data-en="Vector databases and the geometry of data">Bancos vetoriais e geometria dos dados</span></p>
-        <h1 id="titulo" style="--letras:12">Starling<span>.vec</span></h1>
-        <p class="slogan" data-pt="Meça menos. Perca pouco. Saiba por quê." data-en="Measure less. Miss little. Know why.">Meça menos. Perca pouco. Saiba por quê.</p>
-        <p class="lead" data-pt="No fim da tarde, milhares de estorninhos desenham uma nuvem no céu, e nenhum precisa olhar o bando inteiro. Com Starling, você aprende a achar os vizinhos sem medir tudo, e a dizer quanto se perdeu no atalho." data-en="At dusk, thousands of starlings draw a cloud in the sky, and none of them needs to watch the whole flock. With Starling, you learn to find neighbors without measuring everything, and to say how much the shortcut missed.">No fim da tarde, milhares de estorninhos desenham uma nuvem no céu, e nenhum precisa olhar o bando inteiro. Com Starling, você aprende a achar os vizinhos sem medir tudo, e a dizer quanto se perdeu no atalho.</p>
-        <div class="hero-acoes">
-          <a class="btn primario" href="#jornada"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span></a>
-          <a class="btn contorno" href="/nautilus-math/"><span data-pt="Enquanto isso, jogue o Nautilus.math" data-en="Meanwhile, play Nautilus.math">Enquanto isso, jogue o Nautilus.math</span></a>
-          <span class="status"><i aria-hidden="true"></i><span data-pt="Em desenho · jogo ainda não disponível" data-en="In design · game not available yet">Em desenho · jogo ainda não disponível</span></span>
-        </div>
-        <ul class="stats"><li><b>12</b><span data-pt="mundos" data-en="worlds">mundos</span></li><li><b>4</b><span data-pt="atos" data-en="acts">atos</span></li><li><b>PT/EN</b><span data-pt="bilíngue" data-en="bilingual">bilíngue</span></li><li><b>0</b><span data-pt="custo" data-en="cost">custo</span></li></ul>
-      </div>
-      
-    </div>
-  </section>
-
-  <section id="sobre" class="faixa f1">
-    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V60 C160 46 260 70 430 58 S760 48 900 60 1240 70 1440 52 V80Z"/></svg>
-    <div class="wrap sobre">
-      <div class="revela"><p class="rotulo" data-pt="Sobre o curso" data-en="About the course">Sobre o curso</p><p class="sobre-txt" data-pt="Starling.vec é um jogo para aprender bancos vetoriais. Cada ave é um texto transformado em números, e a pergunta é sempre a mesma: quais são os mais parecidos com este?" data-en="Starling.vec is a game to learn vector databases. Each bird is a text turned into numbers, and the question is always the same: which ones are most like this one?">Starling.vec é um jogo para aprender bancos vetoriais. Cada ave é um texto transformado em números, e a pergunta é sempre a mesma: quais são os mais parecidos com este?</p></div>
-      <dl class="revela">
-        <div><dt data-pt="Para quem é" data-en="Who it is for">Para quem é</dt><dd data-pt="Pessoas de dados, back-end e IA que usam busca vetorial como caixa-preta, e estudantes de computação. Pede Python básico e noção de distância no plano. Um teste curto, sem cadeado, indica o que revisar." data-en="Data, back-end and AI folks who use vector search as a black box, and computing students. It asks for basic Python and a sense of distance on a plane. A short test, with no lock, points out what to review.">Pessoas de dados, back-end e IA que usam busca vetorial como caixa-preta, e estudantes de computação. Pede Python básico e noção de distância no plano. Um teste curto, sem cadeado, indica o que revisar.</dd></div>
-        <div><dt data-pt="Lugar na coleção" data-en="Place in the collection">Lugar na coleção</dt><dd data-pt="Trilha sugerida: Dados. Vem depois de Coral.py e Nautilus.math, e explica por dentro a busca usada no Meerkat.bot." data-en="Suggested track: Data. It comes after Coral.py and Nautilus.math, and explains from the inside the search used in Meerkat.bot.">Trilha sugerida: Dados. Vem depois de Coral.py e Nautilus.math, e explica por dentro a busca usada no Meerkat.bot.</dd></div>
-        <div><dt data-pt="Situação" data-en="Status">Situação</dt><dd data-pt="Próxima leva da Code Fauna, ainda sem número" data-en="Next batch of Code Fauna, no number yet">Próxima leva da Code Fauna, ainda sem número</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="jornada" class="faixa f0">
-    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V60 C160 46 260 70 430 58 S760 48 900 60 1240 70 1440 52 V80Z"/></svg>
-    <div class="wrap">
-      <h2><small><span data-pt="A jornada · ementa" data-en="The journey · syllabus">A jornada · ementa</span></small><span data-pt="Um rolo de papel que se abre" data-en="A paper scroll, unrolling">Um rolo de papel que se abre</span></h2>
-      <p class="intro" data-pt="O observatório recebe um bando novo a cada estação: primeiro poucas aves, depois milhares. Um atalho escolhido cedo continua em uso, e pode cobrar o preço mais tarde." data-en="The observatory welcomes a new flock each season: a few birds at first, then thousands. A shortcut chosen early stays in use, and may cost you later.">O observatório recebe um bando novo a cada estação: primeiro poucas aves, depois milhares. Um atalho escolhido cedo continua em uso, e pode cobrar o preço mais tarde.</p>
-      <p class="intro dica" data-pt="São 12 mundos em 4 atos. Toque numa pintura para ver a missão e o que você sai sabendo." data-en="12 worlds in 4 acts. Tap a painting to see its mission and what you’ll be able to do.">São 12 mundos em 4 atos. Toque numa pintura para ver a missão e o que você sai sabendo.</p>
-
-      <div class="mapa com-lugares placa-embaixo mapa-celular" data-mapa>
-        <div class="mapa-palco" style="--ar:1112/600;--ar-cel:390/1534">
-          <div class="mapa-arte" aria-hidden="true"><svg viewBox="0 0 1112 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" ><image href="img/arte/mapa.webp" width="1112" height="600" preserveAspectRatio="none"/></svg></div>
-          <div class="mapa-arte mapa-arte-cel" aria-hidden="true"><svg viewBox="0 0 390 1534" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" ><image href="img/arte/mapa-celular.webp" width="390" height="1534" preserveAspectRatio="none"/></svg></div>
-          <svg class="trilha" viewBox="0 0 1112 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="t-base" d="M0 0"/><path class="t-luz" d="M0 0" pathLength="1"/></svg>
-          <ul class="atos-rot" aria-hidden="true"><li class="ato-rot" style="--x:18.90%;--y:11.00%;--cx:50.00%;--cy:2.74%"><b><span data-pt="Ato 1" data-en="Act 1">Ato 1</span></b><span class="ato-nome" data-pt="Traço" data-en="Stroke">Traço</span></li><li class="ato-rot" style="--x:40.54%;--y:11.00%;--cx:50.00%;--cy:30.51%"><b><span data-pt="Ato 2" data-en="Act 2">Ato 2</span></b><span class="ato-nome" data-pt="Névoa" data-en="Fog">Névoa</span></li><li class="ato-rot" style="--x:65.78%;--y:11.00%;--cx:50.00%;--cy:58.28%"><b><span data-pt="Ato 3" data-en="Act 3">Ato 3</span></b><span class="ato-nome" data-pt="Voo" data-en="Flight">Voo</span></li><li class="ato-rot" style="--x:87.42%;--y:11.00%;--cx:50.00%;--cy:86.05%"><b><span data-pt="Ato 4" data-en="Act 4">Ato 4</span></b><span class="ato-nome" data-pt="Papel" data-en="Paper">Papel</span></li></ul>
-          <ol class="nos" aria-label="Mundos" data-aria-pt="Mundos" data-aria-en="Worlds">
-          <li class="no-li" data-ato="1" style="--x:11.69%;--y:35.33%;--i:0;--cx:27.18%;--cy:9.52%">
-            <p class="no-ato"><span data-pt="Ato 1 · Traço" data-en="Act 1 · Stroke">Ato 1 · Traço</span></p>
-            <button type="button" class="no" data-mundo="1" aria-controls="placa" aria-pressed="true">
-              <span class="no-n" aria-hidden="true">01</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-01.webp" width="120" height="120"/></svg>
-              <span class="no-nome"><span class="sr"><span data-pt="Mundo 1: " data-en="World 1: ">Mundo 1: </span></span><span data-pt="Primeiro traço" data-en="First Stroke">Primeiro traço</span></span>
-            </button>
-          </li>
-          <li class="no-li" data-ato="1" style="--x:18.90%;--y:72.00%;--i:1;--cx:72.82%;--cy:9.52%">
-            
-            <button type="button" class="no" data-mundo="2" aria-controls="placa" aria-pressed="false">
-              <span class="no-n" aria-hidden="true">02</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-02.webp" width="120" height="120"/></svg>
-              <span class="no-nome"><span class="sr"><span data-pt="Mundo 2: " data-en="World 2: ">Mundo 2: </span></span><span data-pt="Réguas" data-en="Rulers">Réguas</span></span>
-            </button>
-          </li>
-          <li class="no-li" data-ato="1" style="--x:26.12%;--y:34.33%;--i:2;--cx:50.00%;--cy:20.60%">
-            
-            <button type="button" class="no" data-mundo="3" aria-controls="placa" aria-pressed="false">
-              <span class="no-n" aria-hidden="true">03</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-03.webp" width="120" height="120"/></svg>
-              <span class="no-nome"><span class="sr"><span data-pt="Mundo 3: " data-en="World 3: ">Mundo 3: </span></span><span data-pt="Sentido" data-en="Meaning">Sentido</span></span>
-            </button>
-          </li>
-          <li class="no-li" data-ato="2" style="--x:33.33%;--y:71.33%;--i:3;--cx:27.18%;--cy:37.29%">
-            <p class="no-ato"><span data-pt="Ato 2 · Névoa" data-en="Act 2 · Fog">Ato 2 · Névoa</span></p>
-            <button type="button" class="no" data-mundo="4" aria-controls="placa" aria-pressed="false">
-              <span class="no-n" aria-hidden="true">04</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-04.webp" width="120" height="120"/></svg>
-              <span class="no-nome"><span class="sr"><span data-pt="Mundo 4: " data-en="World 4: ">Mundo 4: </span></span><span data-pt="Névoa" data-en="Fog">Névoa</span></span>
-            </button>
-          </li>
-          <li class="no-li" data-ato="2" style="--x:40.54%;--y:35.33%;--i:4;--cx:72.82%;--cy:37.29%">
-            
-            <button type="button" class="no" data-mundo="5" aria-controls="placa" aria-pressed="false">
-              <span class="no-n" aria-hidden="true">05</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-05.webp" width="120" height="120"/></svg>
-              <span class="no-nome"><span class="sr"><span data-pt="Mundo 5: " data-en="World 5: ">Mundo 5: </span></span><span data-pt="Papel dobrado" data-en="Folded Paper">Papel dobrado</span></span>
-            </button>
-          </li>
-          <li class="no-li" data-ato="2" style="--x:47.75%;--y:72.00%;--i:5;--cx:50.00%;--cy:48.37%">
-            
-            <button type="button" class="no" data-mundo="6" aria-controls="placa" aria-pressed="false">
-              <span class="no-n" aria-hidden="true">06</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-06.webp" width="120" height="120"/></svg>
-              <span class="no-nome"><span class="sr"><span data-pt="Mundo 6: " data-en="World 6: ">Mundo 6: </span></span><span data-pt="Sombra" data-en="Shadow">Sombra</span></span>
-            </button>
-          </li>
-          <li class="no-li" data-ato="3" style="--x:54.96%;--y:34.33%;--i:6;--cx:27.18%;--cy:65.06%">
-            <p class="no-ato"><span data-pt="Ato 3 · Voo" data-en="Act 3 · Flight">Ato 3 · Voo</span></p>
-            <button type="button" class="no" data-mundo="7" aria-controls="placa" aria-pressed="false">
-              <span class="no-n" aria-hidden="true">07</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-07.webp" width="120" height="120"/></svg>
-              <span class="no-nome"><span class="sr"><span data-pt="Mundo 7: " data-en="World 7: ">Mundo 7: </span></span><span data-pt="Triângulo" data-en="Triangle">Triângulo</span></span>
-            </button>
-          </li>
-          <li class="no-li" data-ato="3" style="--x:62.18%;--y:71.33%;--i:7;--cx:72.82%;--cy:65.06%">
-            
-            <button type="button" class="no" data-mundo="8" aria-controls="placa" aria-pressed="false">
-              <span class="no-n" aria-hidden="true">08</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-08.webp" width="120" height="120"/></svg>
-              <span class="no-nome"><span class="sr"><span data-pt="Mundo 8: " data-en="World 8: ">Mundo 8: </span></span><span data-pt="Regiões" data-en="Regions">Regiões</span></span>
-            </button>
-          </li>
-          <li class="no-li" data-ato="3" style="--x:69.39%;--y:35.33%;--i:8;--cx:27.18%;--cy:76.14%">
-            
-            <button type="button" class="no" data-mundo="9" aria-controls="placa" aria-pressed="false">
-              <span class="no-n" aria-hidden="true">09</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-09.webp" width="120" height="120"/></svg>
-              <span class="no-nome"><span class="sr"><span data-pt="Mundo 9: " data-en="World 9: ">Mundo 9: </span></span><span data-pt="Caminhos" data-en="Paths">Caminhos</span></span>
-            </button>
-          </li>
-          <li class="no-li" data-ato="3" style="--x:76.60%;--y:72.00%;--i:9;--cx:72.82%;--cy:76.14%">
-            
-            <button type="button" class="no" data-mundo="10" aria-controls="placa" aria-pressed="false">
-              <span class="no-n" aria-hidden="true">10</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-10.webp" width="120" height="120"/></svg>
-              <span class="no-nome"><span class="sr"><span data-pt="Mundo 10: " data-en="World 10: ">Mundo 10: </span></span><span data-pt="Tinta rala" data-en="Light Ink">Tinta rala</span></span>
-            </button>
-          </li>
-          <li class="no-li" data-ato="4" style="--x:83.81%;--y:34.33%;--i:10;--cx:27.18%;--cy:92.83%">
-            <p class="no-ato"><span data-pt="Ato 4 · Papel" data-en="Act 4 · Paper">Ato 4 · Papel</span></p>
-            <button type="button" class="no" data-mundo="11" aria-controls="placa" aria-pressed="false">
-              <span class="no-n" aria-hidden="true">11</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-11.webp" width="120" height="120"/></svg>
-              <span class="no-nome"><span class="sr"><span data-pt="Mundo 11: " data-en="World 11: ">Mundo 11: </span></span><span data-pt="Estações" data-en="Seasons">Estações</span></span>
-            </button>
-          </li>
-          <li class="no-li" data-ato="4" style="--x:91.03%;--y:71.33%;--i:11;--cx:72.82%;--cy:92.83%">
-            
-            <button type="button" class="no" data-mundo="12" aria-controls="placa" aria-pressed="false">
-              <span class="no-n" aria-hidden="true">12</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-12.webp" width="120" height="120"/></svg>
-              <span class="no-nome"><span class="sr"><span data-pt="Mundo 12: " data-en="World 12: ">Mundo 12: </span></span><span data-pt="Revoada" data-en="Murmuration">Revoada</span></span>
-            </button>
-          </li>
-          </ol>
-        </div>
-        <div class="placa" id="placa" aria-live="polite">
-          <div class="placa-guia" aria-hidden="true"><div class="guia"><svg viewBox="0 0 460 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" ><image href="img/arte/guia.webp" width="460" height="360" preserveAspectRatio="none"/></svg></div><p class="balao"><span data-balao>01</span> / 12</p></div>
-          
-          <article class="m-det" id="mundo-01" data-mundo="1" aria-labelledby="mt-1">
-            <p class="m-ato"><span data-pt="Ato 1 · Traço" data-en="Act 1 · Stroke">Ato 1 · Traço</span></p>
-            <h3 id="mt-1"><span class="m-num"><span data-pt="Mundo 01" data-en="World 01">Mundo 01</span></span> <span data-pt="Primeiro traço" data-en="First Stroke">Primeiro traço</span></h3>
-            <p class="m-comp" data-pt="Vetor, coordenada e representação; textos e imagens como números; vizinho mais próximo" data-en="Vector, coordinate and representation; text and images as numbers; nearest neighbor">Vetor, coordenada e representação; textos e imagens como números; vizinho mais próximo</p>
-            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Encontrar os textos parecidos em um bando de vinte." data-en="Find the similar texts in a flock of twenty.">Encontrar os textos parecidos em um bando de vinte.</span></p>
-            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Separar o que é próximo do que é verdadeiro ou bom." data-en="Tell what is close from what is true or good.">Separar o que é próximo do que é verdadeiro ou bom.</span></p>
-          </article>
-          <article class="m-det" id="mundo-02" data-mundo="2" aria-labelledby="mt-2">
-            <p class="m-ato"><span data-pt="Ato 1 · Traço" data-en="Act 1 · Stroke">Ato 1 · Traço</span></p>
-            <h3 id="mt-2"><span class="m-num"><span data-pt="Mundo 02" data-en="World 02">Mundo 02</span></span> <span data-pt="Réguas" data-en="Rulers">Réguas</span></h3>
-            <p class="m-comp" data-pt="Distância euclidiana, Manhattan, produto interno, cosseno e normalização" data-en="Euclidean and Manhattan distance, inner product, cosine and normalization">Distância euclidiana, Manhattan, produto interno, cosseno e normalização</p>
-            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Descobrir por que duas réguas dão respostas diferentes." data-en="Find out why two rulers give different answers.">Descobrir por que duas réguas dão respostas diferentes.</span></p>
-            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Escolher a medida pelo dado e prever o efeito do tamanho do vetor." data-en="Choose the measure from the data and predict the effect of vector length.">Escolher a medida pelo dado e prever o efeito do tamanho do vetor.</span></p>
-          </article>
-          <article class="m-det" id="mundo-03" data-mundo="3" aria-labelledby="mt-3">
-            <p class="m-ato"><span data-pt="Ato 1 · Traço" data-en="Act 1 · Stroke">Ato 1 · Traço</span></p>
-            <h3 id="mt-3"><span class="m-num"><span data-pt="Mundo 03" data-en="World 03">Mundo 03</span></span> <span data-pt="Sentido" data-en="Meaning">Sentido</span></h3>
-            <p class="m-comp" data-pt="De onde vêm as representações: modelo, idioma, tamanho do trecho, viés e versão" data-en="Where representations come from: model, language, chunk size, bias and version">De onde vêm as representações: modelo, idioma, tamanho do trecho, viés e versão</p>
-            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Explicar um vizinho absurdo." data-en="Explain an absurd neighbor.">Explicar um vizinho absurdo.</span></p>
-            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Dizer se o erro veio da representação, do texto ou da medida." data-en="Say whether the error came from the representation, the text or the measure.">Dizer se o erro veio da representação, do texto ou da medida.</span></p>
-          </article>
-          <article class="m-det" id="mundo-04" data-mundo="4" aria-labelledby="mt-4">
-            <p class="m-ato"><span data-pt="Ato 2 · Névoa" data-en="Act 2 · Fog">Ato 2 · Névoa</span></p>
-            <h3 id="mt-4"><span class="m-num"><span data-pt="Mundo 04" data-en="World 04">Mundo 04</span></span> <span data-pt="Névoa" data-en="Fog">Névoa</span></h3>
-            <p class="m-comp" data-pt="Volume, espaços vazios, concentração de distâncias e intuição que falha" data-en="Volume, empty space, distance concentration and failing intuition">Volume, espaços vazios, concentração de distâncias e intuição que falha</p>
-            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Mostrar o que acontece com o bando de 2 a 384 dimensões." data-en="Show what happens to the flock from 2 to 384 dimensions.">Mostrar o que acontece com o bando de 2 a 384 dimensões.</span></p>
-            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Medir o efeito em histograma, e não só no desenho." data-en="Measure the effect in a histogram, not only in the drawing.">Medir o efeito em histograma, e não só no desenho.</span></p>
-          </article>
-          <article class="m-det" id="mundo-05" data-mundo="5" aria-labelledby="mt-5">
-            <p class="m-ato"><span data-pt="Ato 2 · Névoa" data-en="Act 2 · Fog">Ato 2 · Névoa</span></p>
-            <h3 id="mt-5"><span class="m-num"><span data-pt="Mundo 05" data-en="World 05">Mundo 05</span></span> <span data-pt="Papel dobrado" data-en="Folded Paper">Papel dobrado</span></h3>
-            <p class="m-comp" data-pt="Dimensionalidade intrínseca, hipótese da variedade, estimativas e ruído" data-en="Intrinsic dimensionality, the manifold hypothesis, estimates and noise">Dimensionalidade intrínseca, hipótese da variedade, estimativas e ruído</p>
-            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Descobrir quantas direções uma folha dobrada usa." data-en="Find out how many directions a folded sheet uses.">Descobrir quantas direções uma folha dobrada usa.</span></p>
-            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Dar uma estimativa com faixa e dizer o limite do método." data-en="Give an estimate with a range and state the method’s limits.">Dar uma estimativa com faixa e dizer o limite do método.</span></p>
-          </article>
-          <article class="m-det" id="mundo-06" data-mundo="6" aria-labelledby="mt-6">
-            <p class="m-ato"><span data-pt="Ato 2 · Névoa" data-en="Act 2 · Fog">Ato 2 · Névoa</span></p>
-            <h3 id="mt-6"><span class="m-num"><span data-pt="Mundo 06" data-en="World 06">Mundo 06</span></span> <span data-pt="Sombra" data-en="Shadow">Sombra</span></h3>
-            <p class="m-comp" data-pt="Projeção, componentes principais, projeção aleatória e mapas em duas dimensões" data-en="Projection, principal components, random projection and two-dimensional maps">Projeção, componentes principais, projeção aleatória e mapas em duas dimensões</p>
-            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Reduzir o vetor e medir o que se perdeu." data-en="Shrink the vector and measure what was lost.">Reduzir o vetor e medir o que se perdeu.</span></p>
-            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Comparar vizinhos antes e depois, sem usar mapa bonito como prova." data-en="Compare neighbors before and after, without treating a pretty map as proof.">Comparar vizinhos antes e depois, sem usar mapa bonito como prova.</span></p>
-          </article>
-          <article class="m-det" id="mundo-07" data-mundo="7" aria-labelledby="mt-7">
-            <p class="m-ato"><span data-pt="Ato 3 · Voo" data-en="Act 3 · Flight">Ato 3 · Voo</span></p>
-            <h3 id="mt-7"><span class="m-num"><span data-pt="Mundo 07" data-en="World 07">Mundo 07</span></span> <span data-pt="Triângulo" data-en="Triangle">Triângulo</span></h3>
-            <p class="m-comp" data-pt="Espaços métricos, desigualdade triangular, referências, poda e árvores" data-en="Metric spaces, triangle inequality, pivots, pruning and trees">Espaços métricos, desigualdade triangular, referências, poda e árvores</p>
-            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Responder sem medir a maior parte do bando." data-en="Answer without measuring most of the flock.">Responder sem medir a maior parte do bando.</span></p>
-            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Dar a resposta exata com menos distâncias e explicar cada descarte." data-en="Give the exact answer with fewer distances and explain each discard.">Dar a resposta exata com menos distâncias e explicar cada descarte.</span></p>
-          </article>
-          <article class="m-det" id="mundo-08" data-mundo="8" aria-labelledby="mt-8">
-            <p class="m-ato"><span data-pt="Ato 3 · Voo" data-en="Act 3 · Flight">Ato 3 · Voo</span></p>
-            <h3 id="mt-8"><span class="m-num"><span data-pt="Mundo 08" data-en="World 08">Mundo 08</span></span> <span data-pt="Regiões" data-en="Regions">Regiões</span></h3>
-            <p class="m-comp" data-pt="Agrupar para buscar, número de grupos, quantos visitar e bordas" data-en="Grouping to search, number of groups, how many to visit, and borders">Agrupar para buscar, número de grupos, quantos visitar e bordas</p>
-            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Achar o vizinho que mora do outro lado da linha." data-en="Find the neighbor who lives across the line.">Achar o vizinho que mora do outro lado da linha.</span></p>
-            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Construir a curva entre acerto e trabalho." data-en="Build the curve between accuracy and work.">Construir a curva entre acerto e trabalho.</span></p>
-          </article>
-          <article class="m-det" id="mundo-09" data-mundo="9" aria-labelledby="mt-9">
-            <p class="m-ato"><span data-pt="Ato 3 · Voo" data-en="Act 3 · Flight">Ato 3 · Voo</span></p>
-            <h3 id="mt-9"><span class="m-num"><span data-pt="Mundo 09" data-en="World 09">Mundo 09</span></span> <span data-pt="Caminhos" data-en="Paths">Caminhos</span></h3>
-            <p class="m-comp" data-pt="Grafos de vizinhança: camadas, entrada, construção, ordem de inserção e becos" data-en="Neighborhood graphs: layers, entry point, construction, insertion order and dead ends">Grafos de vizinhança: camadas, entrada, construção, ordem de inserção e becos</p>
-            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Atravessar o bando em poucos saltos." data-en="Cross the flock in a few hops.">Atravessar o bando em poucos saltos.</span></p>
-            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Ligar cada parâmetro a acerto, memória e tempo." data-en="Link each parameter to accuracy, memory and time.">Ligar cada parâmetro a acerto, memória e tempo.</span></p>
-          </article>
-          <article class="m-det" id="mundo-10" data-mundo="10" aria-labelledby="mt-10">
-            <p class="m-ato"><span data-pt="Ato 3 · Voo" data-en="Act 3 · Flight">Ato 3 · Voo</span></p>
-            <h3 id="mt-10"><span class="m-num"><span data-pt="Mundo 10" data-en="World 10">Mundo 10</span></span> <span data-pt="Tinta rala" data-en="Light Ink">Tinta rala</span></h3>
-            <p class="m-comp" data-pt="Compressão de vetores, precisão menor, códigos e reordenação com o vetor completo" data-en="Vector compression, lower precision, codes and reranking with the full vector">Compressão de vetores, precisão menor, códigos e reordenação com o vetor completo</p>
-            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Guardar o bando em um quarto do papel." data-en="Store the flock on a quarter of the paper.">Guardar o bando em um quarto do papel.</span></p>
-            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Calcular a economia e recuperar parte da perda." data-en="Compute the savings and recover part of the loss.">Calcular a economia e recuperar parte da perda.</span></p>
-          </article>
-          <article class="m-det" id="mundo-11" data-mundo="11" aria-labelledby="mt-11">
-            <p class="m-ato"><span data-pt="Ato 4 · Papel" data-en="Act 4 · Paper">Ato 4 · Papel</span></p>
-            <h3 id="mt-11"><span class="m-num"><span data-pt="Mundo 11" data-en="World 11">Mundo 11</span></span> <span data-pt="Estações" data-en="Seasons">Estações</span></h3>
-            <p class="m-comp" data-pt="Filtro, inserção, remoção, avaliação, consultas difíceis, custo, privacidade e licença dos textos" data-en="Filters, inserts, deletes, evaluation, hard queries, cost, privacy and text licenses">Filtro, inserção, remoção, avaliação, consultas difíceis, custo, privacidade e licença dos textos</p>
-            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Manter a busca boa depois de trocar metade do bando." data-en="Keep the search good after replacing half the flock.">Manter a busca boa depois de trocar metade do bando.</span></p>
-            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Perceber a queda por um conjunto de teste, e não por reclamação." data-en="Notice the drop from a test set, not from complaints.">Perceber a queda por um conjunto de teste, e não por reclamação.</span></p>
-          </article>
-          <article class="m-det" id="mundo-12" data-mundo="12" aria-labelledby="mt-12">
-            <p class="m-ato"><span data-pt="Ato 4 · Papel" data-en="Act 4 · Paper">Ato 4 · Papel</span></p>
-            <h3 id="mt-12"><span class="m-num"><span data-pt="Mundo 12" data-en="World 12">Mundo 12</span></span> <span data-pt="Revoada" data-en="Murmuration">Revoada</span></h3>
-            <p class="m-comp" data-pt="Projeto final: busca em textos reais, do vetor à decisão" data-en="Final project: search over real texts, from vector to decision">Projeto final: busca em textos reais, do vetor à decisão</p>
-            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Entregar uma busca e provar que ela serve." data-en="Deliver a search and prove it is fit for purpose.">Entregar uma busca e provar que ela serve.</span></p>
-            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Defender referência exata, comparação, limite e escolha." data-en="Defend the exact baseline, the comparison, the limits and the choice.">Defender referência exata, comparação, limite e escolha.</span></p>
-          </article>
-          <div class="placa-nav">
-            <button type="button" class="btn" data-passo="-1"><span data-pt="← Anterior" data-en="← Previous">← Anterior</span></button>
-            <button type="button" class="btn primario" data-passo="1"><span data-pt="Próximo →" data-en="Next →">Próximo →</span></button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="missao" class="faixa f2">
-    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V60 C160 46 260 70 430 58 S760 48 900 60 1240 70 1440 52 V80Z"/></svg>
-    <div class="wrap">
-      <h2><small><span data-pt="Ciclo de jogo" data-en="Game loop">Ciclo de jogo</span></small><span data-pt="Como funciona uma missão" data-en="How a mission works">Como funciona uma missão</span></h2>
-      <div class="ciclo-wrap"><svg class="ciclo-linha" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M10.0 30 30.0 70 50.0 30 70.0 70 90.0 30"/></svg><ol class="ciclo" style="--passos:5"><li class="revela"><span class="c-n">01</span><b data-pt="Ler" data-en="Read">Ler</b><span data-pt="A consulta, e o que conta como parecido." data-en="The query, and what counts as similar.">A consulta, e o que conta como parecido.</span></li><li class="revela"><span class="c-n">02</span><b data-pt="Prever" data-en="Predict">Prever</b><span data-pt="O trabalho e o acerto, antes de ver a pintura." data-en="The work and the accuracy, before seeing the painting.">O trabalho e o acerto, antes de ver a pintura.</span></li><li class="revela"><span class="c-n">03</span><b data-pt="Construir" data-en="Build">Construir</b><span data-pt="Uma parte pequena do método, em Python." data-en="A small part of the method, in Python.">Uma parte pequena do método, em Python.</span></li><li class="revela"><span class="c-n">04</span><b data-pt="Comparar" data-en="Compare">Comparar</b><span data-pt="Com a busca exata, que mede tudo." data-en="With exact search, which measures everything.">Com a busca exata, que mede tudo.</span></li><li class="revela"><span class="c-n">05</span><b data-pt="Trocar" data-en="Swap">Trocar</b><span data-pt="Mudar os dados e explicar o que mudou." data-en="Change the data and explain what changed.">Mudar os dados e explicar o que mudou.</span></li></ol></div>
-
-      <div class="pg pg-rodadas" id="jogar" data-pergunta="rodadas">
-        <div class="pg-topo">
-          <p class="demo-tag"><span data-pt="Experimente uma missão" data-en="Try a mission">Experimente uma missão</span></p>
-          <h3 data-pt="A névoa que não estava lá" data-en="The fog that wasn’t there">A névoa que não estava lá</h3>
-          <p class="pg-convite" data-pt="A Mestra Garça tem um atalho para não medir o bando inteiro. Descubra quando ele funciona e quando a névoa atrapalha." data-en="Master Heron has a shortcut that avoids measuring the whole flock. Find out when it works and when the fog gets in the way.">A Mestra Garça tem um atalho para não medir o bando inteiro. Descubra quando ele funciona e quando a névoa atrapalha.</p>
-        </div>
-        <div class="pg-fala"><div class="pg-guia" aria-hidden="true"><svg viewBox="0 0 460 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" ><image href="img/arte/guia.webp" width="460" height="360" preserveAspectRatio="none"/></svg></div><div class="pg-balao"><div role="status" data-certo-pt="Boa! Olhe o caderno." data-certo-en="Nice! Look at the notebook." data-errado-pt="Ainda não. Leia o motivo e tente outra." data-errado-en="Not yet. Read why and try another." data-acabou-pt="Pronto: a névoa se abriu." data-acabou-en="Done: the fog has lifted."><p data-fala><span data-pt="Preveja antes de medir." data-en="Predict before you measure.">Preveja antes de medir.</span></p><p class="so-leitor" data-fala-motivo><span data-pt="" data-en=""></span></p></div></div></div>
-        <div class="pg-rodada" data-rodada="1">
-          <div class="pg-tela">
-            <p class="pg-aviso"><span data-pt="Caderno de experimentos" data-en="Lab notebook">Caderno de experimentos</span></p>
-            <div class="pg-arte" aria-hidden="true"><div class="pg-antes"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><image href="img/arte/papel.webp" width="360" height="300" preserveAspectRatio="none"/><text x="18" y="34" data-pt="Distância até a referência" data-en="Distance to the reference" text-anchor="start" font-family="inherit" font-weight="500" font-size="15.5" fill="#1e1c1e" >Distância até a referência</text><text x="18" y="57" data-pt="A consulta está a 10" data-en="The query is at 10" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >A consulta está a 10</text><path d="M26.0 190H339.12" stroke="#1e1c1e" stroke-width="2.6"/><path d="M26.0 185v10" stroke="#1e1c1e" stroke-width="2"/><path d="M102.0 185v10" stroke="#1e1c1e" stroke-width="2"/><path d="M178.0 185v10" stroke="#1e1c1e" stroke-width="2"/><path d="M254.0 185v10" stroke="#1e1c1e" stroke-width="2"/><path d="M330.0 185v10" stroke="#1e1c1e" stroke-width="2"/><text x="26.0" y="212" data-pt="0" data-en="0" text-anchor="middle" font-family="inherit" font-weight="500" font-size="14" fill="#1e1c1e" >0</text><text x="102.0" y="212" data-pt="5" data-en="5" text-anchor="middle" font-family="inherit" font-weight="500" font-size="14" fill="#1e1c1e" >5</text><text x="178.0" y="212" data-pt="10" data-en="10" text-anchor="middle" font-family="inherit" font-weight="500" font-size="14" fill="#1e1c1e" >10</text><text x="254.0" y="212" data-pt="15" data-en="15" text-anchor="middle" font-family="inherit" font-weight="500" font-size="14" fill="#1e1c1e" >15</text><text x="330.0" y="212" data-pt="20" data-en="20" text-anchor="middle" font-family="inherit" font-weight="500" font-size="14" fill="#1e1c1e" >20</text><path d="M178.0 190V112" stroke="#b3261e" stroke-width="2.4"/><path d="M178.0 100l9 9-9 9-9-9z" fill="#b3261e"/><circle cx="71.6" cy="172" r="7" fill="#1e1c1e" stroke="#1e1c1e" stroke-width="2.2"/><circle cx="140.0" cy="172" r="7" fill="#1e1c1e" stroke="#1e1c1e" stroke-width="2.2"/><circle cx="162.79999999999998" cy="172" r="7" fill="#1e1c1e" stroke="#1e1c1e" stroke-width="2.2"/><circle cx="185.6" cy="156" r="7" fill="#1e1c1e" stroke="#1e1c1e" stroke-width="2.2"/><circle cx="193.2" cy="172" r="7" fill="#1e1c1e" stroke="#1e1c1e" stroke-width="2.2"/><circle cx="238.79999999999998" cy="172" r="7" fill="#1e1c1e" stroke="#1e1c1e" stroke-width="2.2"/><circle cx="299.59999999999997" cy="172" r="7" fill="#1e1c1e" stroke="#1e1c1e" stroke-width="2.2"/><circle cx="330.0" cy="172" r="7" fill="#1e1c1e" stroke="#1e1c1e" stroke-width="2.2"/><text x="18" y="262" data-pt="8 aves: 3; 7,5; 9; 10,5; 11; 14; 18 e 20" data-en="8 birds: 3, 7.5, 9, 10.5, 11, 14, 18, 20" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#1e1c1e" >8 aves: 3; 7,5; 9; 10,5; 11; 14; 18 e 20</text></svg></div><div class="pg-depois"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><image href="img/arte/papel.webp" width="360" height="300" preserveAspectRatio="none"/><text x="18" y="34" data-pt="Distância até a referência" data-en="Distance to the reference" text-anchor="start" font-family="inherit" font-weight="500" font-size="15.5" fill="#1e1c1e" >Distância até a referência</text><text x="18" y="57" data-pt="A consulta está a 10" data-en="The query is at 10" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >A consulta está a 10</text><rect x="147.6" y="92" width="60.79999999999998" height="124" fill="#f0d8d3" stroke="#b3261e" stroke-width="2"/><text x="178.0" y="236" data-pt="de 8 a 12" data-en="8 to 12" text-anchor="middle" font-family="inherit" font-weight="800" font-size="15.5" fill="#b3261e" >de 8 a 12</text><path d="M26.0 190H339.12" stroke="#1e1c1e" stroke-width="2.6"/><path d="M26.0 185v10" stroke="#1e1c1e" stroke-width="2"/><path d="M102.0 185v10" stroke="#1e1c1e" stroke-width="2"/><path d="M178.0 185v10" stroke="#1e1c1e" stroke-width="2"/><path d="M254.0 185v10" stroke="#1e1c1e" stroke-width="2"/><path d="M330.0 185v10" stroke="#1e1c1e" stroke-width="2"/><text x="26.0" y="212" data-pt="0" data-en="0" text-anchor="middle" font-family="inherit" font-weight="500" font-size="14" fill="#1e1c1e" >0</text><text x="102.0" y="212" data-pt="5" data-en="5" text-anchor="middle" font-family="inherit" font-weight="500" font-size="14" fill="#1e1c1e" >5</text><text x="178.0" y="207" data-pt="10" data-en="10" text-anchor="middle" font-family="inherit" font-weight="500" font-size="14" fill="#1e1c1e" >10</text><text x="254.0" y="212" data-pt="15" data-en="15" text-anchor="middle" font-family="inherit" font-weight="500" font-size="14" fill="#1e1c1e" >15</text><text x="330.0" y="212" data-pt="20" data-en="20" text-anchor="middle" font-family="inherit" font-weight="500" font-size="14" fill="#1e1c1e" >20</text><path d="M178.0 190V112" stroke="#b3261e" stroke-width="2.4"/><path d="M178.0 100l9 9-9 9-9-9z" fill="#b3261e"/><circle cx="71.6" cy="172" r="7" fill="#fbf9f3" stroke="#8a8587" stroke-width="2.2"/><path d="M67.6 168l8 8m0 -8l-8 8" stroke="#6d686a" stroke-width="2"/><circle cx="140.0" cy="172" r="7" fill="#fbf9f3" stroke="#8a8587" stroke-width="2.2"/><path d="M136.0 168l8 8m0 -8l-8 8" stroke="#6d686a" stroke-width="2"/><circle cx="162.79999999999998" cy="172" r="7" fill="#1e1c1e" stroke="#1e1c1e" stroke-width="2.2"/><circle cx="185.6" cy="156" r="7" fill="#1e1c1e" stroke="#1e1c1e" stroke-width="2.2"/><circle cx="193.2" cy="172" r="7" fill="#1e1c1e" stroke="#1e1c1e" stroke-width="2.2"/><circle cx="238.79999999999998" cy="172" r="7" fill="#fbf9f3" stroke="#8a8587" stroke-width="2.2"/><path d="M234.79999999999998 168l8 8m0 -8l-8 8" stroke="#6d686a" stroke-width="2"/><circle cx="299.59999999999997" cy="172" r="7" fill="#fbf9f3" stroke="#8a8587" stroke-width="2.2"/><path d="M295.59999999999997 168l8 8m0 -8l-8 8" stroke="#6d686a" stroke-width="2"/><circle cx="330.0" cy="172" r="7" fill="#fbf9f3" stroke="#8a8587" stroke-width="2.2"/><path d="M326.0 168l8 8m0 -8l-8 8" stroke="#6d686a" stroke-width="2"/><text x="18" y="262" data-pt="Medir 3. Descartar 5 com segurança." data-en="Measure 3. Safely discard 5." text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#1e1c1e" >Medir 3. Descartar 5 com segurança.</text></svg></div></div>
-            <div class="pg-situacao"><p class="pg-antes" data-pt="A consulta está a 10 da referência, e já achamos um vizinho a distância 2 dela. Sabemos só a que distância cada ave está da referência." data-en="The query is 10 away from the reference, and we already found a neighbor at distance 2 from it. We only know how far each bird is from the reference.">A consulta está a 10 da referência, e já achamos um vizinho a distância 2 dela. Sabemos só a que distância cada ave está da referência.</p><p class="pg-depois" data-pt="Fora da faixa de 8 a 12, nenhuma ave pode estar a menos de 2 da consulta. Cinco das oito saem sem medir." data-en="Outside the band from 8 to 12, no bird can be closer than 2 to the query. Five of the eight are out, unmeasured.">Fora da faixa de 8 a 12, nenhuma ave pode estar a menos de 2 da consulta. Cinco das oito saem sem medir.</p></div>
-          </div>
-          <div class="pg-escolha">
-            <h4 tabindex="-1"><span class="pg-conta"><span data-pt="Etapa 1 de 3" data-en="Step 1 of 3">Etapa 1 de 3</span></span> <span data-pt="Quais aves ainda precisam ser medidas?" data-en="Which birds still need measuring?">Quais aves ainda precisam ser medidas?</span></h4>
-            <ul class="pg-ops">
-              <li><button type="button" class="pg-op" data-certa="0" data-diz-pt="É seguro, mas gasta à toa. Uma ave a 20 da referência pode estar a menos de 2 da consulta?" data-diz-en="It is safe, but wasteful. Can a bird 20 away from the reference be closer than 2 to the query?"><span data-pt="As oito, por garantia" data-en="All eight, to be safe">As oito, por garantia</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="É seguro, mas gasta à toa. Uma ave a 20 da referência pode estar a menos de 2 da consulta?" data-en="It is safe, but wasteful. Can a bird 20 away from the reference be closer than 2 to the query?">É seguro, mas gasta à toa. Uma ave a 20 da referência pode estar a menos de 2 da consulta?</span></span></button></li>
-              <li><button type="button" class="pg-op" data-certa="1" data-diz-pt="Isso. As outras diferem da consulta em mais de 2, então não podem ganhar." data-diz-en="That’s it. The others differ from the query by more than 2, so they cannot win."><span data-pt="As que estão a 9; 10,5 e 11" data-en="The ones at 9, 10.5 and 11">As que estão a 9; 10,5 e 11</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Isso. As outras diferem da consulta em mais de 2, então não podem ganhar." data-en="That’s it. The others differ from the query by more than 2, so they cannot win.">Isso. As outras diferem da consulta em mais de 2, então não podem ganhar.</span></span></button></li>
-              <li><button type="button" class="pg-op" data-certa="0" data-diz-pt="Estar a uma distância parecida da referência não garante estar perto. As de 9 e 11 também podem ganhar." data-diz-en="A similar distance to the reference does not guarantee being close. The ones at 9 and 11 may win too."><span data-pt="Só a que está a 10,5" data-en="Only the one at 10.5">Só a que está a 10,5</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Estar a uma distância parecida da referência não garante estar perto. As de 9 e 11 também podem ganhar." data-en="A similar distance to the reference does not guarantee being close. The ones at 9 and 11 may win too.">Estar a uma distância parecida da referência não garante estar perto. As de 9 e 11 também podem ganhar.</span></span></button></li>
-            </ul>
-            <button type="button" class="btn primario" data-segue hidden><span data-pt="Continuar" data-en="Continue">Continuar</span></button>
-          </div>
-        </div>
-        <div class="pg-rodada" data-rodada="2" hidden>
-          <div class="pg-tela">
-            <p class="pg-aviso"><span data-pt="Caderno de experimentos" data-en="Lab notebook">Caderno de experimentos</span></p>
-            <div class="pg-arte" aria-hidden="true"><div class="pg-antes"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><image href="img/arte/papel.webp" width="360" height="300" preserveAspectRatio="none"/><text x="18" y="34" data-pt="Quanto do bando sai" data-en="How much of the flock goes" text-anchor="start" font-family="inherit" font-weight="500" font-size="15.5" fill="#1e1c1e" >Quanto do bando sai</text><text x="18" y="57" data-pt="sem ser medido" data-en="without being measured" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >sem ser medido</text><text x="18" y="94" data-pt="2 números, sorteados" data-en="2 numbers, random" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#1e1c1e" >2 números, sorteados</text><rect x="18" y="103" width="230" height="24" fill="#e6e1d5" stroke="#1e1c1e" stroke-width="1.6"/><rect x="18" y="103" width="227.7" height="24" fill="#1e1c1e"/><text x="262" y="122" data-pt="99%" data-en="99%" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >99%</text><text x="18" y="158" data-pt="384 números, sorteados" data-en="384 numbers, random" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#1e1c1e" >384 números, sorteados</text><rect x="18" y="167" width="230" height="24" fill="#e6e1d5" stroke="#1e1c1e" stroke-width="1.6"/><text x="262" y="186" data-pt="?" data-en="?" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >?</text></svg></div><div class="pg-depois"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><image href="img/arte/papel.webp" width="360" height="300" preserveAspectRatio="none"/><text x="18" y="34" data-pt="Quanto do bando sai" data-en="How much of the flock goes" text-anchor="start" font-family="inherit" font-weight="500" font-size="15.5" fill="#1e1c1e" >Quanto do bando sai</text><text x="18" y="57" data-pt="sem ser medido" data-en="without being measured" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >sem ser medido</text><text x="18" y="94" data-pt="2 números, sorteados" data-en="2 numbers, random" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#1e1c1e" >2 números, sorteados</text><rect x="18" y="103" width="230" height="24" fill="#e6e1d5" stroke="#1e1c1e" stroke-width="1.6"/><rect x="18" y="103" width="227.7" height="24" fill="#1e1c1e"/><text x="262" y="122" data-pt="99%" data-en="99%" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >99%</text><text x="18" y="158" data-pt="384 números, sorteados" data-en="384 numbers, random" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#1e1c1e" >384 números, sorteados</text><rect x="18" y="167" width="230" height="24" fill="#e6e1d5" stroke="#1e1c1e" stroke-width="1.6"/><rect x="18" y="167" width="3" height="24" fill="#1e1c1e"/><text x="262" y="186" data-pt="&lt; 1%" data-en="&lt; 1%" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >&lt; 1%</text></svg></div></div>
-            <div class="pg-situacao"><p class="pg-antes" data-pt="Agora são 2.000 pontos sorteados e oito referências. Com 2 números por ave, o atalho descarta cerca de 99% do bando." data-en="Now there are 2,000 random points and eight references. With 2 numbers per bird, the shortcut discards about 99% of the flock.">Agora são 2.000 pontos sorteados e oito referências. Com 2 números por ave, o atalho descarta cerca de 99% do bando.</p><p class="pg-depois" data-pt="Quase nada sai. O vizinho mais próximo está a cerca de 90% da distância mediana: tudo parece igualmente longe." data-en="Almost nothing goes. The nearest neighbor sits at about 90% of the median distance: everything looks equally far.">Quase nada sai. O vizinho mais próximo está a cerca de 90% da distância mediana: tudo parece igualmente longe.</p></div>
-          </div>
-          <div class="pg-escolha">
-            <h4 tabindex="-1"><span class="pg-conta"><span data-pt="Etapa 2 de 3" data-en="Step 2 of 3">Etapa 2 de 3</span></span> <span data-pt="E com 384 números sorteados por ave?" data-en="And with 384 random numbers per bird?">E com 384 números sorteados por ave?</span></h4>
-            <ul class="pg-ops">
-              <li><button type="button" class="pg-op" data-certa="0" data-diz-pt="A conta é a mesma, mas as distâncias mudam de cara quando há tantas direções." data-diz-en="The math is the same, but distances look different when there are so many directions."><span data-pt="Os mesmos 99%" data-en="The same 99%">Os mesmos 99%</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="A conta é a mesma, mas as distâncias mudam de cara quando há tantas direções." data-en="The math is the same, but distances look different when there are so many directions.">A conta é a mesma, mas as distâncias mudam de cara quando há tantas direções.</span></span></button></li>
-              <li><button type="button" class="pg-op" data-certa="1" data-diz-pt="Isso. É a Névoa: com tantas direções soltas, as distâncias ficam quase iguais." data-diz-en="That’s it. This is the Fog: with so many free directions, distances become almost equal."><span data-pt="Menos de 1%" data-en="Less than 1%">Menos de 1%</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Isso. É a Névoa: com tantas direções soltas, as distâncias ficam quase iguais." data-en="That’s it. This is the Fog: with so many free directions, distances become almost equal.">Isso. É a Névoa: com tantas direções soltas, as distâncias ficam quase iguais.</span></span></button></li>
-              <li><button type="button" class="pg-op" data-certa="0" data-diz-pt="Números sorteados não trazem informação. Trazem direções para se espalhar." data-diz-en="Random numbers carry no information. They only add directions to spread into."><span data-pt="Mais ainda, porque há mais informação" data-en="Even more, since there is more information">Mais ainda, porque há mais informação</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Números sorteados não trazem informação. Trazem direções para se espalhar." data-en="Random numbers carry no information. They only add directions to spread into.">Números sorteados não trazem informação. Trazem direções para se espalhar.</span></span></button></li>
-            </ul>
-            <button type="button" class="btn primario" data-segue hidden><span data-pt="Continuar" data-en="Continue">Continuar</span></button>
-          </div>
-        </div>
-        <div class="pg-rodada" data-rodada="3" hidden>
-          <div class="pg-tela">
-            <p class="pg-aviso"><span data-pt="Caderno de experimentos" data-en="Lab notebook">Caderno de experimentos</span></p>
-            <div class="pg-arte" aria-hidden="true"><div class="pg-antes"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><image href="img/arte/papel.webp" width="360" height="300" preserveAspectRatio="none"/><text x="18" y="34" data-pt="Quanto do bando sai" data-en="How much of the flock goes" text-anchor="start" font-family="inherit" font-weight="500" font-size="15.5" fill="#1e1c1e" >Quanto do bando sai</text><text x="18" y="57" data-pt="sem ser medido" data-en="without being measured" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >sem ser medido</text><text x="18" y="94" data-pt="2 números, sorteados" data-en="2 numbers, random" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#1e1c1e" >2 números, sorteados</text><rect x="18" y="103" width="230" height="24" fill="#e6e1d5" stroke="#1e1c1e" stroke-width="1.6"/><rect x="18" y="103" width="227.7" height="24" fill="#1e1c1e"/><text x="262" y="122" data-pt="99%" data-en="99%" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >99%</text><text x="18" y="158" data-pt="384 números, sorteados" data-en="384 numbers, random" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#1e1c1e" >384 números, sorteados</text><rect x="18" y="167" width="230" height="24" fill="#e6e1d5" stroke="#1e1c1e" stroke-width="1.6"/><rect x="18" y="167" width="3" height="24" fill="#1e1c1e"/><text x="262" y="186" data-pt="&lt; 1%" data-en="&lt; 1%" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >&lt; 1%</text><text x="18" y="222" data-pt="384 números, em uma folha" data-en="384 numbers, on a sheet" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#1e1c1e" >384 números, em uma folha</text><rect x="18" y="231" width="230" height="24" fill="#e6e1d5" stroke="#1e1c1e" stroke-width="1.6"/><text x="262" y="250" data-pt="?" data-en="?" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >?</text></svg></div><div class="pg-depois"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><image href="img/arte/papel.webp" width="360" height="300" preserveAspectRatio="none"/><text x="18" y="34" data-pt="Quanto do bando sai" data-en="How much of the flock goes" text-anchor="start" font-family="inherit" font-weight="500" font-size="15.5" fill="#1e1c1e" >Quanto do bando sai</text><text x="18" y="57" data-pt="sem ser medido" data-en="without being measured" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >sem ser medido</text><text x="18" y="94" data-pt="2 números, sorteados" data-en="2 numbers, random" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#1e1c1e" >2 números, sorteados</text><rect x="18" y="103" width="230" height="24" fill="#e6e1d5" stroke="#1e1c1e" stroke-width="1.6"/><rect x="18" y="103" width="227.7" height="24" fill="#1e1c1e"/><text x="262" y="122" data-pt="99%" data-en="99%" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >99%</text><text x="18" y="158" data-pt="384 números, sorteados" data-en="384 numbers, random" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#1e1c1e" >384 números, sorteados</text><rect x="18" y="167" width="230" height="24" fill="#e6e1d5" stroke="#1e1c1e" stroke-width="1.6"/><rect x="18" y="167" width="3" height="24" fill="#1e1c1e"/><text x="262" y="186" data-pt="&lt; 1%" data-en="&lt; 1%" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >&lt; 1%</text><text x="18" y="222" data-pt="384 números, em uma folha" data-en="384 numbers, on a sheet" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#1e1c1e" >384 números, em uma folha</text><rect x="18" y="231" width="230" height="24" fill="#e6e1d5" stroke="#1e1c1e" stroke-width="1.6"/><rect x="18" y="231" width="227.7" height="24" fill="#1e1c1e"/><text x="262" y="250" data-pt="99%" data-en="99%" text-anchor="start" font-family="inherit" font-weight="800" font-size="18" fill="#1e1c1e" >99%</text></svg></div></div>
-            <div class="pg-situacao"><p class="pg-antes" data-pt="Um terceiro bando também tem 384 números por ave. Mas ele foi criado sobre uma folha de 2 dimensões, girada dentro desse espaço." data-en="A third flock also has 384 numbers per bird. But it was created on a 2-dimensional sheet, rotated inside that space.">Um terceiro bando também tem 384 números por ave. Mas ele foi criado sobre uma folha de 2 dimensões, girada dentro desse espaço.</p><p class="pg-depois" data-pt="O atalho voltou. Conta a quantidade de direções que os dados usam, e não a de colunas." data-en="The shortcut is back. What counts is how many directions the data uses, not how many columns.">O atalho voltou. Conta a quantidade de direções que os dados usam, e não a de colunas.</p></div>
-          </div>
-          <div class="pg-escolha">
-            <h4 tabindex="-1"><span class="pg-conta"><span data-pt="Etapa 3 de 3" data-en="Step 3 of 3">Etapa 3 de 3</span></span> <span data-pt="Quanto o atalho descarta neste bando?" data-en="How much does the shortcut discard in this flock?">Quanto o atalho descarta neste bando?</span></h4>
-            <ul class="pg-ops">
-              <li><button type="button" class="pg-op" data-certa="1" data-diz-pt="Isso. São 384 colunas, mas só duas direções de verdade. Dados reais costumam ficar entre os dois extremos." data-diz-en="That’s it. There are 384 columns but only two real directions. Real data usually sits between the two extremes."><span data-pt="Cerca de 99%" data-en="About 99%">Cerca de 99%</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Isso. São 384 colunas, mas só duas direções de verdade. Dados reais costumam ficar entre os dois extremos." data-en="That’s it. There are 384 columns but only two real directions. Real data usually sits between the two extremes.">Isso. São 384 colunas, mas só duas direções de verdade. Dados reais costumam ficar entre os dois extremos.</span></span></button></li>
-              <li><button type="button" class="pg-op" data-certa="0" data-diz-pt="As colunas são as mesmas. Mas em quantas direções as aves se espalham?" data-diz-en="The columns are the same. But in how many directions do the birds spread?"><span data-pt="Menos de 1%, pois também são 384" data-en="Less than 1%, since it is also 384">Menos de 1%, pois também são 384</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="As colunas são as mesmas. Mas em quantas direções as aves se espalham?" data-en="The columns are the same. But in how many directions do the birds spread?">As colunas são as mesmas. Mas em quantas direções as aves se espalham?</span></span></button></li>
-              <li><button type="button" class="pg-op" data-certa="0" data-diz-pt="O meio-termo aparece em dados reais. Este bando não tem ruído nenhum." data-diz-en="The middle ground shows up in real data. This flock has no noise at all."><span data-pt="Metade, entre um caso e outro" data-en="Half, between one case and the other">Metade, entre um caso e outro</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="O meio-termo aparece em dados reais. Este bando não tem ruído nenhum." data-en="The middle ground shows up in real data. This flock has no noise at all.">O meio-termo aparece em dados reais. Este bando não tem ruído nenhum.</span></span></button></li>
-            </ul>
-            <button type="button" class="btn primario" data-segue hidden><span data-pt="Continuar" data-en="Continue">Continuar</span></button>
-          </div>
-        </div>
-        <div class="pg-fim" data-fim hidden>
-            <div class="pg-amigo" aria-hidden="true"><svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" ><image href="img/arte/p-garca.webp" width="360" height="440" preserveAspectRatio="none"/></svg></div>
-            
-            <h4 data-pt="Céu aberto" data-en="Clear sky">Céu aberto</h4>
-            <p data-pt="Você descartou sem medir, viu a névoa e percebeu que ela depende da forma dos dados. No jogo, você escreve o atalho em Python e conta cada distância." data-en="You discarded without measuring, saw the fog and noticed it depends on the shape of the data. In the game, you write the shortcut in Python and count every distance.">Você descartou sem medir, viu a névoa e percebeu que ela depende da forma dos dados. No jogo, você escreve o atalho em Python e conta cada distância.</p>
-            <button type="button" class="btn contorno" data-denovo><span data-pt="Jogar de novo" data-en="Play again">Jogar de novo</span></button>
-          </div>
-        <noscript><p>Para jogar aqui, ligue o JavaScript do navegador.</p></noscript>
-      </div>
-      <details class="pg-mais"><summary><span data-pt="Como essa missão funciona no jogo" data-en="How this mission works in the game">Como essa missão funciona no jogo</span></summary>
-          <ol class="demo-linha">
-            <li><h4 data-pt="A situação" data-en="The situation">A situação</h4><p data-pt="A Mestra Garça ensina um atalho: se já sabemos a distância de cada ave até uma referência, dá para descartar aves sem medi-las. Ele funciona no papel. E com 384 números por ave?" data-en="Master Heron teaches a shortcut: if we already know each bird’s distance to a reference, we can discard birds without measuring them. It works on paper. What about 384 numbers per bird?">A Mestra Garça ensina um atalho: se já sabemos a distância de cada ave até uma referência, dá para descartar aves sem medi-las. Ele funciona no papel. E com 384 números por ave?</p></li>
-            <li><h4 data-pt="O que você faz" data-en="What you do">O que você faz</h4><p data-pt="Você faz um caso à mão, prevê o que acontece com 2.000 pontos em 2 e em 384 dimensões, roda, anota e testa um terceiro bando que parece igual ao segundo." data-en="You work one case by hand, predict what happens with 2,000 points in 2 and in 384 dimensions, run it, take notes and test a third flock that looks just like the second.">Você faz um caso à mão, prevê o que acontece com 2.000 pontos em 2 e em 384 dimensões, roda, anota e testa um terceiro bando que parece igual ao segundo.</p></li>
-            <li class="ok"><h4 data-pt="Como sabe que acertou" data-en="How you know you got it">Como sabe que acertou</h4><p data-pt="Você prevê o comportamento de um quarto bando pela forma dos dados, confirma medindo e reconhece que dados reais costumam ficar entre os dois extremos." data-en="You predict how a fourth flock behaves from the shape of its data, confirm it by measuring and recognize that real data usually sits between the two extremes.">Você prevê o comportamento de um quarto bando pela forma dos dados, confirma medindo e reconhece que dados reais costumam ficar entre os dois extremos.</p></li>
-            <li><h4 data-pt="E se mudar?" data-en="What if it changes?">E se mudar?</h4><p data-pt="E se, com a medida de cosseno, o atalho perder um vizinho verdadeiro? A dimensão não é a culpada: 1 menos o cosseno não obedece à desigualdade triangular." data-en="What if, using cosine, the shortcut misses a true neighbor? Dimension is not to blame: 1 minus cosine does not obey the triangle inequality.">E se, com a medida de cosseno, o atalho perder um vizinho verdadeiro? A dimensão não é a culpada: 1 menos o cosseno não obedece à desigualdade triangular.</p></li>
-          </ol>
-      </details>
-    </div>
-  </section>
-
-  <section id="personagens" class="faixa f0">
-    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V60 C160 46 260 70 430 58 S760 48 900 60 1240 70 1440 52 V80Z"/></svg>
-    <div class="wrap">
-      <h2><small><span data-pt="Personagens" data-en="Characters">Personagens</span></small><span data-pt="Quem observa o bando com você" data-en="Who watches the flock with you">Quem observa o bando com você</span></h2>
-      <div class="palco">
-        <div class="palco-arte" aria-hidden="true"><svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ></svg></div>
-        <ul class="pers"><li class="revela" style="--c:#2a2829">
-          <div class="p-rosto"><svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" ><image href="img/arte/p-starling.webp" width="360" height="440" preserveAspectRatio="none"/></svg></div>
-          <h3>Starling</h3><p class="p-papel" data-pt="Guia · estorninho" data-en="Guide · starling">Guia · estorninho</p><p class="p-desc" data-pt="Conhece só os vizinhos dele e desconfia de quem diz ver o bando inteiro. Pergunta sempre: perto, medido como?" data-en="He knows only his own neighbors and is wary of anyone who claims to see the whole flock. He always asks: close, measured how?">Conhece só os vizinhos dele e desconfia de quem diz ver o bando inteiro. Pergunta sempre: perto, medido como?</p>
-        </li><li class="revela" style="--c:#2a2829">
-          <div class="p-rosto"><svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" ><image href="img/arte/p-garca.webp" width="360" height="440" preserveAspectRatio="none"/></svg></div>
-          <h3><span data-pt="Mestra Garça" data-en="Master Heron">Mestra Garça</span></h3><p class="p-papel" data-pt="Mestra · garça⁠-⁠real" data-en="Teacher · gray heron">Mestra · garça⁠-⁠real</p><p class="p-desc" data-pt="Pinta com poucos traços e mede tudo antes de tirar. Defende a busca exata como referência, mesmo quando é lenta." data-en="She paints with few strokes and measures everything before removing any. She stands by exact search as the baseline, even when slow.">Pinta com poucos traços e mede tudo antes de tirar. Defende a busca exata como referência, mesmo quando é lenta.</p>
-        </li><li class="revela" style="--c:#2a2829">
-          <div class="p-rosto"><svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" ><image href="img/arte/p-tico.webp" width="360" height="440" preserveAspectRatio="none"/></svg></div>
-          <h3>Tico</h3><p class="p-papel" data-pt="Apressado · andorinha" data-en="In a hurry · swallow">Apressado · andorinha</p><p class="p-desc" data-pt="Quer sempre o caminho mais rápido e nem sempre percebe o que ficou para trás. Com ele você aprende a medir a perda." data-en="He always wants the fastest route and doesn’t always notice what was left behind. With him you learn to measure the loss.">Quer sempre o caminho mais rápido e nem sempre percebe o que ficou para trás. Com ele você aprende a medir a perda.</p>
-        </li></ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="projeto" class="faixa f1">
-    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V60 C160 46 260 70 430 58 S760 48 900 60 1240 70 1440 52 V80Z"/></svg>
-    <div class="wrap final">
-      <div class="revela">
-        <h2><small><span data-pt="Projeto final" data-en="Final project">Projeto final</span></small><span data-pt="O bando de textos" data-en="The flock of texts">O bando de textos</span></h2>
-        <p data-pt="Você monta uma busca sobre textos reais com licença aberta. Define o que é um bom resultado, cria a referência exata em uma amostra, estima a dimensionalidade intrínseca, compara pelo menos dois métodos e escolhe uma configuração para um limite de memória ou de tempo. No meio do projeto entram textos de outro assunto, e tudo precisa ser reavaliado." data-en="You build a search over real, openly licensed texts. You define a good result, create the exact baseline on a sample, estimate intrinsic dimensionality, compare at least two methods and choose a configuration for a memory or time limit. Midway, texts on another subject arrive, and everything must be re-evaluated.">Você monta uma busca sobre textos reais com licença aberta. Define o que é um bom resultado, cria a referência exata em uma amostra, estima a dimensionalidade intrínseca, compara pelo menos dois métodos e escolhe uma configuração para um limite de memória ou de tempo. No meio do projeto entram textos de outro assunto, e tudo precisa ser reavaliado.</p>
-        <ul class="rubrica"><li class="revela" style="--peso:30"><b data-pt="Forma" data-en="Shape">Forma</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">30%</span><span class="r-ev" data-pt="Medida, representação e leitura da forma dos dados." data-en="Measure, representation and reading the shape of the data.">Medida, representação e leitura da forma dos dados.</span></li><li class="revela" style="--peso:30"><b data-pt="Métodos" data-en="Methods">Métodos</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">30%</span><span class="r-ev" data-pt="Corretos e comparados com a referência exata." data-en="Correct and compared with the exact baseline.">Corretos e comparados com a referência exata.</span></li><li class="revela" style="--peso:25"><b data-pt="Experimento" data-en="Experiment">Experimento</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">25%</span><span class="r-ev" data-pt="Justo, reproduzível e com custo medido." data-en="Fair, reproducible and with measured cost.">Justo, reproduzível e com custo medido.</span></li><li class="revela" style="--peso:15"><b data-pt="Decisão" data-en="Decision">Decisão</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">15%</span><span class="r-ev" data-pt="Escolha, limites e clareza da explicação." data-en="Choice, limits and clarity of explanation.">Escolha, limites e clareza da explicação.</span></li></ul>
-        <p class="nota" data-pt="Proposta de certificado: missões essenciais dos 12 mundos e projeto com pelo menos 75% na rubrica. É um certificado de conclusão de curso livre." data-en="Proposed certificate: the essential missions of all 12 worlds and a project with at least 75% on the rubric. It is a free-course completion certificate.">Proposta de certificado: missões essenciais dos 12 mundos e projeto com pelo menos 75% na rubrica. É um certificado de conclusão de curso livre.</p>
-      </div>
-      <div class="revela mvp">
-        <h2><small><span data-pt="Primeira versão" data-en="First version">Primeira versão</span></small><span data-pt="Por onde o jogo começa" data-en="Where the game starts">Por onde o jogo começa</span></h2>
-        <p data-pt="O primeiro recorte traz os mundos 1 a 5, do primeiro vetor à forma escondida, e a missão da névoa, com o bando e o caderno." data-en="The first slice brings worlds 1 to 5, from the first vector to the hidden shape, and the fog mission, with the flock and the notebook.">O primeiro recorte traz os mundos 1 a 5, do primeiro vetor à forma escondida, e a missão da névoa, com o bando e o caderno.</p>
-        <ul class="chips"><li><span data-pt="Primeiro traço" data-en="First Stroke">Primeiro traço</span></li><li><span data-pt="Réguas" data-en="Rulers">Réguas</span></li><li><span data-pt="Sentido" data-en="Meaning">Sentido</span></li><li><span data-pt="Névoa" data-en="Fog">Névoa</span></li><li><span data-pt="Papel dobrado" data-en="Folded Paper">Papel dobrado</span></li></ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="principios" class="faixa f0">
-    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V60 C160 46 260 70 430 58 S760 48 900 60 1240 70 1440 52 V80Z"/></svg>
-    <div class="wrap">
-      <h2><small><span data-pt="Princípios" data-en="Principles">Princípios</span></small><span data-pt="O caderno vale mais que o desenho" data-en="The notebook outranks the drawing">O caderno vale mais que o desenho</span></h2>
-      <ul class="princ"><li class="revela"><span class="pr-n" aria-hidden="true">01</span><b data-pt="Cada traço é trabalho" data-en="Every stroke is work">Cada traço é trabalho</b><span data-pt="Cada comparação aparece como um traço de tinta. O que se conta é o número de distâncias, igual em qualquer aparelho." data-en="Each comparison shows up as an ink stroke. What counts is the number of distances, the same on any device.">Cada comparação aparece como um traço de tinta. O que se conta é o número de distâncias, igual em qualquer aparelho.</span></li><li class="revela"><span class="pr-n" aria-hidden="true">02</span><b data-pt="Primeiro o caso à mão" data-en="By hand first">Primeiro o caso à mão</b><span data-pt="Toda ideia começa com poucos números no papel. A fórmula chega depois." data-en="Every idea starts with a few numbers on paper. The formula comes later.">Toda ideia começa com poucos números no papel. A fórmula chega depois.</span></li><li class="revela"><span class="pr-n" aria-hidden="true">03</span><b data-pt="Todo mapa distorce" data-en="Every map distorts">Todo mapa distorce</b><span data-pt="O desenho tem duas dimensões, e os dados têm centenas. O jogo avisa quando a pintura engana." data-en="The drawing has two dimensions, and the data has hundreds. The game warns you when the painting misleads.">O desenho tem duas dimensões, e os dados têm centenas. O jogo avisa quando a pintura engana.</span></li><li class="revela"><span class="pr-n" aria-hidden="true">04</span><b data-pt="Respeito ao sumi-ê" data-en="Respect for sumi-e">Respeito ao sumi-ê</b><span data-pt="A pintura com tinta e água tem história própria no Leste Asiático. O jogo dá o crédito e cria pinturas próprias." data-en="Ink and water painting has its own history in East Asia. The game gives credit and creates its own paintings.">A pintura com tinta e água tem história própria no Leste Asiático. O jogo dá o crédito e cria pinturas próprias.</span></li></ul>
-      <div class="enquanto">
-        <div><h3 data-pt="Quer começar hoje?" data-en="Want to start today?">Quer começar hoje?</h3><p data-pt="O Nautilus.math já está no ar e é gratuito: vetores, matrizes e a matemática que sustenta este curso." data-en="Nautilus.math is already live and free: vectors, matrices and the math behind this course.">O Nautilus.math já está no ar e é gratuito: vetores, matrizes e a matemática que sustenta este curso.</p></div>
-        <a class="btn primario" href="/nautilus-math/"><span data-pt="Jogar o Nautilus.math" data-en="Play Nautilus.math">Jogar o Nautilus.math</span></a>
-      </div>
-    </div>
-  </section>
 </main>
-
-<footer class="rodape">
-  <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V60 C160 46 260 70 430 58 S760 48 900 60 1240 70 1440 52 V80Z"/></svg>
-  <div class="wrap rodape-in">
-    <div class="rodape-guia" aria-hidden="true"><svg viewBox="0 0 460 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false" ><image href="img/arte/guia.webp" width="460" height="360" preserveAspectRatio="none"/></svg></div>
-    <div>
-    <p><a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="28" height="28"><span>Starling<b>.vec</b></span></a></p>
-    <p data-pt="Starling.vec é uma proposta para a próxima leva da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho, sem data de lançamento: esta ementa pode mudar." data-en="Starling.vec is a proposal for the next batch of Code Fauna, a free and open source collection of games to learn technology. The game is still being designed, with no release date: this syllabus may change.">Starling.vec é uma proposta para a próxima leva da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho, sem data de lançamento: esta ementa pode mudar.</p>
-    <p class="links"><a href="/code-fauna/"><span data-pt="Todos os jogos da Code Fauna" data-en="All Code Fauna games">Todos os jogos da Code Fauna</span></a><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a><a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p>
-    <p class="licenca" data-pt="Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0." data-en="Code under AGPL-3.0, content and art under CC BY-NC-SA 4.0.">Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0.</p><p class="licenca" data-pt="Projeto educacional independente, sem vínculo com fornecedores de bancos vetoriais nem com outros projetos chamados Starling. Os números da missão vêm de um experimento didático, com dados sorteados." data-en="Independent educational project, not affiliated with vector database vendors or with other projects named Starling. The mission’s numbers come from a teaching experiment with random data.">Projeto educacional independente, sem vínculo com fornecedores de bancos vetoriais nem com outros projetos chamados Starling. Os números da missão vêm de um experimento didático, com dados sorteados.</p>
-    </div>
-  </div>
-</footer>
-<script src="js/site.js?v=1"></script>
+<noscript><p class="carregando">O jogo precisa de JavaScript. As <a href="aulas/">aulas para ler</a> funcionam sem ele.</p></noscript>
+<script type="module" src="js/jogo/app.js"></script>
 </body>
 </html>
