@@ -1,0 +1,789 @@
+{
+ "slug": "starling-vec",
+ "nome": "Starling.vec",
+ "base": "Starling",
+ "sufixo": ".vec",
+ "slogan": "Measure less. Miss little. Know why.",
+ "slogan_par": {
+  "pt": "Meça menos. Perca pouco. Saiba por quê.",
+  "en": "Measure less. Miss little. Know why."
+ },
+ "versao_css": 1,
+ "widget": {
+  "tipo": "terminal",
+  "titulo": {
+   "pt": "",
+   "en": ""
+  },
+  "linhas": []
+ },
+ "situacao": {
+  "pt": "Próxima leva da Code Fauna, ainda sem número",
+  "en": "Next batch of Code Fauna, no number yet"
+ },
+ "esquema": "light",
+ "cores": {
+  "fundo": "#f6f3ea"
+ },
+ "nivel": "Intermediário",
+ "fontes": {
+  "google": "family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600;700"
+ },
+ "capa_txt": "Um jogo para aprender bancos vetoriais e a geometria dos dados.",
+ "seo": {
+  "titulo": {
+   "pt": "Curso de bancos vetoriais grátis em forma de jogo · Starling.vec",
+   "en": "Free vector database course as a game · Starling.vec"
+  },
+  "desc": {
+   "pt": "Ementa de um jogo grátis para aprender bancos vetoriais: 12 mundos de distâncias, representações, dimensionalidade, índices, compressão e avaliação de busca. Em desenho, em português e inglês.",
+   "en": "Syllabus of a free game to learn vector databases: 12 worlds on distances, embeddings, dimensionality, indexes, compression and search evaluation. In design, in Portuguese and English."
+  },
+  "ensina": [
+   "bancos vetoriais",
+   "busca por semelhança",
+   "métricas de distância",
+   "dimensionalidade intrínseca",
+   "busca aproximada",
+   "HNSW",
+   "quantização",
+   "avaliação de busca"
+  ]
+ },
+ "hero": {
+  "kicker": {
+   "pt": "Bancos vetoriais e geometria dos dados",
+   "en": "Vector databases and the geometry of data"
+  },
+  "botao": {
+   "pt": "Ver a ementa",
+   "en": "See the syllabus"
+  },
+  "lead": {
+   "pt": "No fim da tarde, milhares de estorninhos desenham uma nuvem no céu, e nenhum precisa olhar o bando inteiro. Com Starling, você aprende a achar os vizinhos sem medir tudo, e a dizer quanto se perdeu no atalho.",
+   "en": "At dusk, thousands of starlings draw a cloud in the sky, and none of them needs to watch the whole flock. With Starling, you learn to find neighbors without measuring everything, and to say how much the shortcut missed."
+  }
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Starling.vec é um jogo para aprender bancos vetoriais. Cada ave é um texto transformado em números, e a pergunta é sempre a mesma: quais são os mais parecidos com este?",
+   "en": "Starling.vec is a game to learn vector databases. Each bird is a text turned into numbers, and the question is always the same: which ones are most like this one?"
+  },
+  "publico": {
+   "pt": "Pessoas de dados, back-end e IA que usam busca vetorial como caixa-preta, e estudantes de computação. Pede Python básico e noção de distância no plano. Um teste curto, sem cadeado, indica o que revisar.",
+   "en": "Data, back-end and AI folks who use vector search as a black box, and computing students. It asks for basic Python and a sense of distance on a plane. A short test, with no lock, points out what to review."
+  },
+  "lugar": {
+   "pt": "Trilha sugerida: Dados. Vem depois de Coral.py e Nautilus.math, e explica por dentro a busca usada no Meerkat.bot.",
+   "en": "Suggested track: Data. It comes after Coral.py and Nautilus.math, and explains from the inside the search used in Meerkat.bot."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Um rolo de papel que se abre",
+   "en": "A paper scroll, unrolling"
+  },
+  "texto": {
+   "pt": "O observatório recebe um bando novo a cada estação: primeiro poucas aves, depois milhares. Um atalho escolhido cedo continua em uso, e pode cobrar o preço mais tarde.",
+   "en": "The observatory welcomes a new flock each season: a few birds at first, then thousands. A shortcut chosen early stays in use, and may cost you later."
+  },
+  "toque": {
+   "pt": "Toque numa pintura",
+   "en": "Tap a painting"
+  }
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Traço",
+    "en": "Stroke"
+   }
+  },
+  {
+   "nome": {
+    "pt": "Névoa",
+    "en": "Fog"
+   }
+  },
+  {
+   "nome": {
+    "pt": "Voo",
+    "en": "Flight"
+   }
+  },
+  {
+   "nome": {
+    "pt": "Papel",
+    "en": "Paper"
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "First Stroke",
+   "nome_pt": "Primeiro traço",
+   "ato": 1,
+   "comp": {
+    "pt": "Vetor, coordenada e representação; textos e imagens como números; vizinho mais próximo",
+    "en": "Vector, coordinate and representation; text and images as numbers; nearest neighbor"
+   },
+   "missao": {
+    "pt": "Encontrar os textos parecidos em um bando de vinte.",
+    "en": "Find the similar texts in a flock of twenty."
+   },
+   "sabe": {
+    "pt": "Separar o que é próximo do que é verdadeiro ou bom.",
+    "en": "Tell what is close from what is true or good."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Rulers",
+   "nome_pt": "Réguas",
+   "ato": 1,
+   "comp": {
+    "pt": "Distância euclidiana, Manhattan, produto interno, cosseno e normalização",
+    "en": "Euclidean and Manhattan distance, inner product, cosine and normalization"
+   },
+   "missao": {
+    "pt": "Descobrir por que duas réguas dão respostas diferentes.",
+    "en": "Find out why two rulers give different answers."
+   },
+   "sabe": {
+    "pt": "Escolher a medida pelo dado e prever o efeito do tamanho do vetor.",
+    "en": "Choose the measure from the data and predict the effect of vector length."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Meaning",
+   "nome_pt": "Sentido",
+   "ato": 1,
+   "comp": {
+    "pt": "De onde vêm as representações: modelo, idioma, tamanho do trecho, viés e versão",
+    "en": "Where representations come from: model, language, chunk size, bias and version"
+   },
+   "missao": {
+    "pt": "Explicar um vizinho absurdo.",
+    "en": "Explain an absurd neighbor."
+   },
+   "sabe": {
+    "pt": "Dizer se o erro veio da representação, do texto ou da medida.",
+    "en": "Say whether the error came from the representation, the text or the measure."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Fog",
+   "nome_pt": "Névoa",
+   "ato": 2,
+   "comp": {
+    "pt": "Volume, espaços vazios, concentração de distâncias e intuição que falha",
+    "en": "Volume, empty space, distance concentration and failing intuition"
+   },
+   "missao": {
+    "pt": "Mostrar o que acontece com o bando de 2 a 384 dimensões.",
+    "en": "Show what happens to the flock from 2 to 384 dimensions."
+   },
+   "sabe": {
+    "pt": "Medir o efeito em histograma, e não só no desenho.",
+    "en": "Measure the effect in a histogram, not only in the drawing."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Folded Paper",
+   "nome_pt": "Papel dobrado",
+   "ato": 2,
+   "comp": {
+    "pt": "Dimensionalidade intrínseca, hipótese da variedade, estimativas e ruído",
+    "en": "Intrinsic dimensionality, the manifold hypothesis, estimates and noise"
+   },
+   "missao": {
+    "pt": "Descobrir quantas direções uma folha dobrada usa.",
+    "en": "Find out how many directions a folded sheet uses."
+   },
+   "sabe": {
+    "pt": "Dar uma estimativa com faixa e dizer o limite do método.",
+    "en": "Give an estimate with a range and state the method’s limits."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Shadow",
+   "nome_pt": "Sombra",
+   "ato": 2,
+   "comp": {
+    "pt": "Projeção, componentes principais, projeção aleatória e mapas em duas dimensões",
+    "en": "Projection, principal components, random projection and two-dimensional maps"
+   },
+   "missao": {
+    "pt": "Reduzir o vetor e medir o que se perdeu.",
+    "en": "Shrink the vector and measure what was lost."
+   },
+   "sabe": {
+    "pt": "Comparar vizinhos antes e depois, sem usar mapa bonito como prova.",
+    "en": "Compare neighbors before and after, without treating a pretty map as proof."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Triangle",
+   "nome_pt": "Triângulo",
+   "ato": 3,
+   "comp": {
+    "pt": "Espaços métricos, desigualdade triangular, referências, poda e árvores",
+    "en": "Metric spaces, triangle inequality, pivots, pruning and trees"
+   },
+   "missao": {
+    "pt": "Responder sem medir a maior parte do bando.",
+    "en": "Answer without measuring most of the flock."
+   },
+   "sabe": {
+    "pt": "Dar a resposta exata com menos distâncias e explicar cada descarte.",
+    "en": "Give the exact answer with fewer distances and explain each discard."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Regions",
+   "nome_pt": "Regiões",
+   "ato": 3,
+   "comp": {
+    "pt": "Agrupar para buscar, número de grupos, quantos visitar e bordas",
+    "en": "Grouping to search, number of groups, how many to visit, and borders"
+   },
+   "missao": {
+    "pt": "Achar o vizinho que mora do outro lado da linha.",
+    "en": "Find the neighbor who lives across the line."
+   },
+   "sabe": {
+    "pt": "Construir a curva entre acerto e trabalho.",
+    "en": "Build the curve between accuracy and work."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Paths",
+   "nome_pt": "Caminhos",
+   "ato": 3,
+   "comp": {
+    "pt": "Grafos de vizinhança: camadas, entrada, construção, ordem de inserção e becos",
+    "en": "Neighborhood graphs: layers, entry point, construction, insertion order and dead ends"
+   },
+   "missao": {
+    "pt": "Atravessar o bando em poucos saltos.",
+    "en": "Cross the flock in a few hops."
+   },
+   "sabe": {
+    "pt": "Ligar cada parâmetro a acerto, memória e tempo.",
+    "en": "Link each parameter to accuracy, memory and time."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "Light Ink",
+   "nome_pt": "Tinta rala",
+   "ato": 3,
+   "comp": {
+    "pt": "Compressão de vetores, precisão menor, códigos e reordenação com o vetor completo",
+    "en": "Vector compression, lower precision, codes and reranking with the full vector"
+   },
+   "missao": {
+    "pt": "Guardar o bando em um quarto do papel.",
+    "en": "Store the flock on a quarter of the paper."
+   },
+   "sabe": {
+    "pt": "Calcular a economia e recuperar parte da perda.",
+    "en": "Compute the savings and recover part of the loss."
+   }
+  },
+  {
+   "n": 11,
+   "nome": "Seasons",
+   "nome_pt": "Estações",
+   "ato": 4,
+   "comp": {
+    "pt": "Filtro, inserção, remoção, avaliação, consultas difíceis, custo, privacidade e licença dos textos",
+    "en": "Filters, inserts, deletes, evaluation, hard queries, cost, privacy and text licenses"
+   },
+   "missao": {
+    "pt": "Manter a busca boa depois de trocar metade do bando.",
+    "en": "Keep the search good after replacing half the flock."
+   },
+   "sabe": {
+    "pt": "Perceber a queda por um conjunto de teste, e não por reclamação.",
+    "en": "Notice the drop from a test set, not from complaints."
+   }
+  },
+  {
+   "n": 12,
+   "nome": "Murmuration",
+   "nome_pt": "Revoada",
+   "ato": 4,
+   "comp": {
+    "pt": "Projeto final: busca em textos reais, do vetor à decisão",
+    "en": "Final project: search over real texts, from vector to decision"
+   },
+   "missao": {
+    "pt": "Entregar uma busca e provar que ela serve.",
+    "en": "Deliver a search and prove it is fit for purpose."
+   },
+   "sabe": {
+    "pt": "Defender referência exata, comparação, limite e escolha.",
+    "en": "Defend the exact baseline, the comparison, the limits and the choice."
+   }
+  }
+ ],
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Ler",
+    "en": "Read"
+   },
+   "desc": {
+    "pt": "A consulta, e o que conta como parecido.",
+    "en": "The query, and what counts as similar."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Prever",
+    "en": "Predict"
+   },
+   "desc": {
+    "pt": "O trabalho e o acerto, antes de ver a pintura.",
+    "en": "The work and the accuracy, before seeing the painting."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Construir",
+    "en": "Build"
+   },
+   "desc": {
+    "pt": "Uma parte pequena do método, em Python.",
+    "en": "A small part of the method, in Python."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Comparar",
+    "en": "Compare"
+   },
+   "desc": {
+    "pt": "Com a busca exata, que mede tudo.",
+    "en": "With exact search, which measures everything."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Trocar",
+    "en": "Swap"
+   },
+   "desc": {
+    "pt": "Mudar os dados e explicar o que mudou.",
+    "en": "Change the data and explain what changed."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "A névoa que não estava lá",
+   "en": "The fog that wasn’t there"
+  },
+  "cena": {
+   "pt": "A Mestra Garça ensina um atalho: se já sabemos a distância de cada ave até uma referência, dá para descartar aves sem medi-las. Ele funciona no papel. E com 384 números por ave?",
+   "en": "Master Heron teaches a shortcut: if we already know each bird’s distance to a reference, we can discard birds without measuring them. It works on paper. What about 384 numbers per bird?"
+  },
+  "acao": {
+   "pt": "Você faz um caso à mão, prevê o que acontece com 2.000 pontos em 2 e em 384 dimensões, roda, anota e testa um terceiro bando que parece igual ao segundo.",
+   "en": "You work one case by hand, predict what happens with 2,000 points in 2 and in 384 dimensions, run it, take notes and test a third flock that looks just like the second."
+  },
+  "criterio": {
+   "pt": "Você prevê o comportamento de um quarto bando pela forma dos dados, confirma medindo e reconhece que dados reais costumam ficar entre os dois extremos.",
+   "en": "You predict how a fourth flock behaves from the shape of its data, confirm it by measuring and recognize that real data usually sits between the two extremes."
+  },
+  "transferencia": {
+   "pt": "E se, com a medida de cosseno, o atalho perder um vizinho verdadeiro? A dimensão não é a culpada: 1 menos o cosseno não obedece à desigualdade triangular.",
+   "en": "What if, using cosine, the shortcut misses a true neighbor? Dimension is not to blame: 1 minus cosine does not obey the triangle inequality."
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem observa o bando com você",
+  "en": "Who watches the flock with you"
+ },
+ "personagens": [
+  {
+   "nome": "Starling",
+   "arte": "p-starling",
+   "cor": "#2a2829",
+   "papel": {
+    "pt": "Guia · estorninho",
+    "en": "Guide · starling"
+   },
+   "desc": {
+    "pt": "Conhece só os vizinhos dele e desconfia de quem diz ver o bando inteiro. Pergunta sempre: perto, medido como?",
+    "en": "He knows only his own neighbors and is wary of anyone who claims to see the whole flock. He always asks: close, measured how?"
+   }
+  },
+  {
+   "nome": {
+    "pt": "Mestra Garça",
+    "en": "Master Heron"
+   },
+   "arte": "p-garca",
+   "cor": "#2a2829",
+   "papel": {
+    "pt": "Mestra · garça-real",
+    "en": "Teacher · gray heron"
+   },
+   "desc": {
+    "pt": "Pinta com poucos traços e mede tudo antes de tirar. Defende a busca exata como referência, mesmo quando é lenta.",
+    "en": "She paints with few strokes and measures everything before removing any. She stands by exact search as the baseline, even when slow."
+   }
+  },
+  {
+   "nome": "Tico",
+   "arte": "p-tico",
+   "cor": "#2a2829",
+   "papel": {
+    "pt": "Apressado · andorinha",
+    "en": "In a hurry · swallow"
+   },
+   "desc": {
+    "pt": "Quer sempre o caminho mais rápido e nem sempre percebe o que ficou para trás. Com ele você aprende a medir a perda.",
+    "en": "He always wants the fastest route and doesn’t always notice what was left behind. With him you learn to measure the loss."
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "O bando de textos",
+   "en": "The flock of texts"
+  },
+  "texto": {
+   "pt": "Você monta uma busca sobre textos reais com licença aberta. Define o que é um bom resultado, cria a referência exata em uma amostra, estima a dimensionalidade intrínseca, compara pelo menos dois métodos e escolhe uma configuração para um limite de memória ou de tempo. No meio do projeto entram textos de outro assunto, e tudo precisa ser reavaliado.",
+   "en": "You build a search over real, openly licensed texts. You define a good result, create the exact baseline on a sample, estimate intrinsic dimensionality, compare at least two methods and choose a configuration for a memory or time limit. Midway, texts on another subject arrive, and everything must be re-evaluated."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Forma",
+    "en": "Shape"
+   },
+   "ev": {
+    "pt": "Medida, representação e leitura da forma dos dados.",
+    "en": "Measure, representation and reading the shape of the data."
+   },
+   "peso": 30
+  },
+  {
+   "nome": {
+    "pt": "Métodos",
+    "en": "Methods"
+   },
+   "ev": {
+    "pt": "Corretos e comparados com a referência exata.",
+    "en": "Correct and compared with the exact baseline."
+   },
+   "peso": 30
+  },
+  {
+   "nome": {
+    "pt": "Experimento",
+    "en": "Experiment"
+   },
+   "ev": {
+    "pt": "Justo, reproduzível e com custo medido.",
+    "en": "Fair, reproducible and with measured cost."
+   },
+   "peso": 25
+  },
+  {
+   "nome": {
+    "pt": "Decisão",
+    "en": "Decision"
+   },
+   "ev": {
+    "pt": "Escolha, limites e clareza da explicação.",
+    "en": "Choice, limits and clarity of explanation."
+   },
+   "peso": 15
+  }
+ ],
+ "rubrica_nota": {
+  "pt": "Proposta de certificado: missões essenciais dos 12 mundos e projeto com pelo menos 75% na rubrica. É um certificado de conclusão de curso livre.",
+  "en": "Proposed certificate: the essential missions of all 12 worlds and a project with at least 75% on the rubric. It is a free-course completion certificate."
+ },
+ "principios_titulo": {
+  "pt": "O caderno vale mais que o desenho",
+  "en": "The notebook outranks the drawing"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "Cada traço é trabalho",
+    "en": "Every stroke is work"
+   },
+   "d": {
+    "pt": "Cada comparação aparece como um traço de tinta. O que se conta é o número de distâncias, igual em qualquer aparelho.",
+    "en": "Each comparison shows up as an ink stroke. What counts is the number of distances, the same on any device."
+   }
+  },
+  {
+   "t": {
+    "pt": "Primeiro o caso à mão",
+    "en": "By hand first"
+   },
+   "d": {
+    "pt": "Toda ideia começa com poucos números no papel. A fórmula chega depois.",
+    "en": "Every idea starts with a few numbers on paper. The formula comes later."
+   }
+  },
+  {
+   "t": {
+    "pt": "Todo mapa distorce",
+    "en": "Every map distorts"
+   },
+   "d": {
+    "pt": "O desenho tem duas dimensões, e os dados têm centenas. O jogo avisa quando a pintura engana.",
+    "en": "The drawing has two dimensions, and the data has hundreds. The game warns you when the painting misleads."
+   }
+  },
+  {
+   "t": {
+    "pt": "Respeito ao sumi-ê",
+    "en": "Respect for sumi-e"
+   },
+   "d": {
+    "pt": "A pintura com tinta e água tem história própria no Leste Asiático. O jogo dá o crédito e cria pinturas próprias.",
+    "en": "Ink and water painting has its own history in East Asia. The game gives credit and creates its own paintings."
+   }
+  }
+ ],
+ "enquanto": {
+  "slug": "nautilus-math",
+  "nome": "Nautilus.math",
+  "texto": {
+   "pt": "O Nautilus.math já está no ar e é gratuito: vetores, matrizes e a matemática que sustenta este curso.",
+   "en": "Nautilus.math is already live and free: vectors, matrices and the math behind this course."
+  }
+ },
+ "aviso_rodape": {
+  "pt": "Projeto educacional independente, sem vínculo com fornecedores de bancos vetoriais nem com outros projetos chamados Starling. Os números da missão vêm de um experimento didático, com dados sorteados.",
+  "en": "Independent educational project, not affiliated with vector database vendors or with other projects named Starling. The mission’s numbers come from a teaching experiment with random data."
+ },
+ "pergunta": {
+  "tipo": "rodadas",
+  "rodadas": [
+   {
+    "arte": "leitura-1",
+    "arte_fim": "leitura-1b",
+    "situacao": {
+     "pt": "A consulta está a 10 da referência, e já achamos um vizinho a distância 2 dela. Sabemos só a que distância cada ave está da referência.",
+     "en": "The query is 10 away from the reference, and we already found a neighbor at distance 2 from it. We only know how far each bird is from the reference."
+    },
+    "situacao_fim": {
+     "pt": "Fora da faixa de 8 a 12, nenhuma ave pode estar a menos de 2 da consulta. Cinco das oito saem sem medir.",
+     "en": "Outside the band from 8 to 12, no bird can be closer than 2 to the query. Five of the eight are out, unmeasured."
+    },
+    "pergunta": {
+     "pt": "Quais aves ainda precisam ser medidas?",
+     "en": "Which birds still need measuring?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "As oito, por garantia",
+       "en": "All eight, to be safe"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "É seguro, mas gasta à toa. Uma ave a 20 da referência pode estar a menos de 2 da consulta?",
+       "en": "It is safe, but wasteful. Can a bird 20 away from the reference be closer than 2 to the query?"
+      }
+     },
+     {
+      "texto": {
+       "pt": "As que estão a 9; 10,5 e 11",
+       "en": "The ones at 9, 10.5 and 11"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. As outras diferem da consulta em mais de 2, então não podem ganhar.",
+       "en": "That’s it. The others differ from the query by more than 2, so they cannot win."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Só a que está a 10,5",
+       "en": "Only the one at 10.5"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Estar a uma distância parecida da referência não garante estar perto. As de 9 e 11 também podem ganhar.",
+       "en": "A similar distance to the reference does not guarantee being close. The ones at 9 and 11 may win too."
+      }
+     }
+    ]
+   },
+   {
+    "arte": "leitura-2",
+    "arte_fim": "leitura-2b",
+    "situacao": {
+     "pt": "Agora são 2.000 pontos sorteados e oito referências. Com 2 números por ave, o atalho descarta cerca de 99% do bando.",
+     "en": "Now there are 2,000 random points and eight references. With 2 numbers per bird, the shortcut discards about 99% of the flock."
+    },
+    "situacao_fim": {
+     "pt": "Quase nada sai. O vizinho mais próximo está a cerca de 90% da distância mediana: tudo parece igualmente longe.",
+     "en": "Almost nothing goes. The nearest neighbor sits at about 90% of the median distance: everything looks equally far."
+    },
+    "pergunta": {
+     "pt": "E com 384 números sorteados por ave?",
+     "en": "And with 384 random numbers per bird?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Os mesmos 99%",
+       "en": "The same 99%"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "A conta é a mesma, mas as distâncias mudam de cara quando há tantas direções.",
+       "en": "The math is the same, but distances look different when there are so many directions."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Menos de 1%",
+       "en": "Less than 1%"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. É a Névoa: com tantas direções soltas, as distâncias ficam quase iguais.",
+       "en": "That’s it. This is the Fog: with so many free directions, distances become almost equal."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Mais ainda, porque há mais informação",
+       "en": "Even more, since there is more information"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Números sorteados não trazem informação. Trazem direções para se espalhar.",
+       "en": "Random numbers carry no information. They only add directions to spread into."
+      }
+     }
+    ]
+   },
+   {
+    "arte": "leitura-3",
+    "arte_fim": "leitura-3b",
+    "situacao": {
+     "pt": "Um terceiro bando também tem 384 números por ave. Mas ele foi criado sobre uma folha de 2 dimensões, girada dentro desse espaço.",
+     "en": "A third flock also has 384 numbers per bird. But it was created on a 2-dimensional sheet, rotated inside that space."
+    },
+    "situacao_fim": {
+     "pt": "O atalho voltou. Conta a quantidade de direções que os dados usam, e não a de colunas.",
+     "en": "The shortcut is back. What counts is how many directions the data uses, not how many columns."
+    },
+    "pergunta": {
+     "pt": "Quanto o atalho descarta neste bando?",
+     "en": "How much does the shortcut discard in this flock?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Cerca de 99%",
+       "en": "About 99%"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. São 384 colunas, mas só duas direções de verdade. Dados reais costumam ficar entre os dois extremos.",
+       "en": "That’s it. There are 384 columns but only two real directions. Real data usually sits between the two extremes."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Menos de 1%, pois também são 384",
+       "en": "Less than 1%, since it is also 384"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "As colunas são as mesmas. Mas em quantas direções as aves se espalham?",
+       "en": "The columns are the same. But in how many directions do the birds spread?"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Metade, entre um caso e outro",
+       "en": "Half, between one case and the other"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "O meio-termo aparece em dados reais. Este bando não tem ruído nenhum.",
+       "en": "The middle ground shows up in real data. This flock has no noise at all."
+      }
+     }
+    ]
+   }
+  ],
+  "amigo": "p-garca",
+  "nome_rodada": {
+   "pt": "Etapa",
+   "en": "Step"
+  },
+  "aviso": {
+   "pt": "Caderno de experimentos",
+   "en": "Lab notebook"
+  },
+  "convite": {
+   "pt": "A Mestra Garça tem um atalho para não medir o bando inteiro. Descubra quando ele funciona e quando a névoa atrapalha.",
+   "en": "Master Heron has a shortcut that avoids measuring the whole flock. Find out when it works and when the fog gets in the way."
+  },
+  "comeco": {
+   "pt": "Preveja antes de medir.",
+   "en": "Predict before you measure."
+  },
+  "certo": {
+   "pt": "Boa! Olhe o caderno.",
+   "en": "Nice! Look at the notebook."
+  },
+  "acabou": {
+   "pt": "Pronto: a névoa se abriu.",
+   "en": "Done: the fog has lifted."
+  },
+  "errado": {
+   "pt": "Ainda não. Leia o motivo e tente outra.",
+   "en": "Not yet. Read why and try another."
+  },
+  "fim": {
+   "titulo": {
+    "pt": "Céu aberto",
+    "en": "Clear sky"
+   },
+   "texto": {
+    "pt": "Você descartou sem medir, viu a névoa e percebeu que ela depende da forma dos dados. No jogo, você escreve o atalho em Python e conta cada distância.",
+    "en": "You discarded without measuring, saw the fog and noticed it depends on the shape of the data. In the game, you write the shortcut in Python and count every distance."
+   }
+  }
+ },
+ "mvp": {
+  "texto": {
+   "pt": "O primeiro recorte traz os mundos 1 a 5, do primeiro vetor à forma escondida, e a missão da névoa, com o bando e o caderno.",
+   "en": "The first slice brings worlds 1 to 5, from the first vector to the hidden shape, and the fog mission, with the flock and the notebook."
+  },
+  "mundos": [
+   "First Stroke",
+   "Rulers",
+   "Meaning",
+   "Fog",
+   "Folded Paper"
+  ]
+ }
+}
