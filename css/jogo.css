@@ -127,3 +127,7 @@ dialog { border: 5px solid #0000; border-image: url(../img/cx-forte.webp) 40 / 2
 .ceu-fio { stroke: var(--consulta); stroke-width: 1.5; fill: none; }
 .of-metodos.tem-mais::after { content: '›'; position: sticky; right: -2.4rem; flex: none; width: 3rem; margin-left: -3rem; padding: 0 .5rem .3rem 0; display: grid; place-items: center end; font: 700 1.7rem/1 var(--tit); background: linear-gradient(90deg, #fbf9f300, var(--folha) 55%); pointer-events: none; }
 @media (min-width: 721px) { .bc-tab.apertada { font-size: .9rem; } .bc-tab.apertada th, .bc-tab.apertada td { padding-inline: .28rem; } .bc-tab.apertada .larga { min-width: 5.6rem; } }
+
+/* janela de entrar: ícone do tamanho do texto */
+.marca-prov { width: 22px; height: 22px; flex: none; }
+.provedores .btn { display: flex; align-items: center; justify-content: center; gap: .7rem; width: 100%; }

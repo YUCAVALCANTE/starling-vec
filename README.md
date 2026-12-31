@@ -15,7 +15,7 @@ Jogo gratuito e bilíngue (PT/EN) para aprender **bancos de dados vetoriais** po
 - **Bancada**: preveja, escolha a configuração, rode e leia o caderno. As contas são feitas na hora, no navegador.
 - **Python com NumPy** rodando no navegador (Pyodide), e consultas SQL do pgvector para ler e corrigir.
 - **Oficina livre**: procurar por sentido no acervo, medir os métodos sem objetivo e desenhar a sua própria tabela.
-- Certificado, revisão espaçada, "Já sei um pouco" e conta opcional.
+- Certificado, revisão espaçada, "Já sei um pouco" e conta.
 
 O acervo são 624 definições dos glossários dos jogos da Code Fauna, com vetores do modelo aberto [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (384 dimensões, Apache 2.0). O modelo não roda no navegador: os vetores já vêm prontos em `conteudo/`.
 
