@@ -61,7 +61,7 @@ const T = {
     rodape: 'Starling.vec faz parte da Code Fauna. Gratuito e de código aberto. Os personagens são fictícios; os vetores, as contas e os erros das buscas são de verdade.', privacidade: 'Privacidade', termosUso: 'Termos de uso', ementa: 'Ementa', codigo: 'Código no GitHub',
     erroCarregar: 'O jogo não terminou de baixar. Pode ter sido a internet.', semArmazenamento: 'Este navegador não deixa guardar o progresso. Dá para jogar, mas ele some ao fechar.',
     oficina: 'Oficina livre', oficinaTx: 'Procure, meça e baixe o caderno', fontes: 'Fontes e limites', estorninho: 'O estorninho de verdade', quemStarling: 'Starling', quemGarca: 'Mestra Garça', quemTico: 'Tico',
-    nivelNome1: 'Pena nova', nivelNome2: 'Primeiro traço', nivelNome3: 'Mão firme', nivelNome4: 'Olho na névoa', nivelNome5: 'Voo curto', nivelNome6: 'Guia do bando', nivelNome7: 'Mestre da revoada',
+    nivelNome1: 'Pena nova', nivelNome2: 'Primeiro traço', nivelNome3: 'Mão firme', nivelNome4: 'Olho na névoa', nivelNome5: 'Voo curto', nivelNome6: 'Guia do bando', nivelNome7: 'Mestre da revoada', nivelNome8: 'Leitor de distâncias', nivelNome9: 'Tinta viva', nivelNome10: 'Lenda do bando',
   },
   en: {
     tentarDeNovo: 'Try again',
@@ -91,7 +91,7 @@ const T = {
     rodape: 'Starling.vec is part of Code Fauna. Free and open source. The characters are fictional; the vectors, the sums and the search errors are real.', privacidade: 'Privacy', termosUso: 'Terms of use', ementa: 'Syllabus', codigo: 'Code on GitHub',
     erroCarregar: 'The game didn\'t finish downloading. It may have been the connection.', semArmazenamento: 'This browser won\'t let us save progress. You can play, but it is lost when you close it.',
     oficina: 'Open workshop', oficinaTx: 'Search, measure and download the notebook', fontes: 'Sources and limits', estorninho: 'The real starling', quemStarling: 'Starling', quemGarca: 'Master Heron', quemTico: 'Tico',
-    nivelNome1: 'New feather', nivelNome2: 'First stroke', nivelNome3: 'Steady hand', nivelNome4: 'Eye in the fog', nivelNome5: 'Short flight', nivelNome6: 'Flock guide', nivelNome7: 'Master of the murmuration',
+    nivelNome1: 'New feather', nivelNome2: 'First stroke', nivelNome3: 'Steady hand', nivelNome4: 'Eye in the fog', nivelNome5: 'Short flight', nivelNome6: 'Flock guide', nivelNome7: 'Master of the murmuration', nivelNome8: 'Reader of distances', nivelNome9: 'Living ink', nivelNome10: 'Flock legend',
   },
 };
 
