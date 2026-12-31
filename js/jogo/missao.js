@@ -6,7 +6,7 @@ import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { montarExercicio, contexto } from './exercicios.js';
 import { guia } from './mascote.js';
-import { som } from './sons.js';
+import { som, vozDoBicho } from './sons.js';
 import { ev } from './metricas.js';
 import { dominio, liberada } from './progresso.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
@@ -135,6 +135,7 @@ export function telaMissao(C, raiz, id) {
     if (primeira) { xpGanho += XP_MISSAO; E.ganharXp(XP_MISSAO); }
     ev('licao_fim', { licao: id });
     F.progresso(1, { atual: total, total, fim: true }); som.fim();
+    setTimeout(() => { if (F.corpo.isConnected && F.corpo.querySelector('.fim')) vozDoBicho(); }, 2100); // depois da música, o bicho comemora
     const d = dominio(C, id), novas = novasDesde(C, E.estado(), ganhasAntes);
     const prox = C.ordem[C.ordem.indexOf(id) + 1], feitas = mundo.missoes.filter(m => E.estado().missoes[m]?.concluida).length;
     const pronto = feitas === mundo.missoes.length, falta = mundo.missoes.length - feitas;

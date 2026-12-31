@@ -139,3 +139,10 @@ dialog { border: 5px solid #0000; border-image: url(../img/cx-forte.webp) 40 / 2
 .sem-movimento .oi { display: none; }
 .foco.acena .no-palco { animation: acena 1.2s ease-in-out 2; transform-origin: 50% 100%; }
 @keyframes acena { 0%, 100% { rotate: none; } 30% { rotate: -5deg; } 70% { rotate: 4deg; } }
+
+/* o Starling vai de um mundo para o outro no mapa; clicar no bicho faz ele falar */
+.starling-vivo { cursor: pointer; }
+.trecho-mapa { position: relative; } .trecho-mapa:has(> .marco-anda) { z-index: 3; }
+.marco-anda { position: absolute; z-index: 3; left: -2%; top: 34%; width: 38%; pointer-events: none; } .marco-anda img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 3px #0006); }
+.marco-anda img { clip-path: polygon(8% 0, 60% 0, 92% 84%, 82% 90%, 54% 84%, 36% 84%, 26% 52%, 8% 38%); }
+@media (max-width: 720px) { .marco-anda { left: 2%; top: 12%; width: 30%; } }
