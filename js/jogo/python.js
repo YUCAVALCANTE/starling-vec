@@ -1,5 +1,6 @@
 // Starling.vec: conversa com o Python que roda no worker (js/python/trabalhador.js).
 // preparar() adianta o download; rodar(pedido) devolve { ok, casos, saida } ou { semPython } se ele não abriu.
+import { trabalhando } from './espera.js';
 let W = null, n = 0;
 const espera = new Map();
 export const TEMPO = 8000; // conta só depois de começar a rodar; o download não entra.
@@ -30,4 +31,4 @@ function pedir(tipo, pedido, aoRodar) {
 // a pessoa mandou parar: encerra o worker e responde a quem esperava
 export function parar() { const ps = [...espera.values()]; desligar(); ps.forEach(p => p.ok({ ok: false, erro: { tipo: 'Parado' }, saida: '' })); }
 export const preparar = () => pedir('preparar');
-export const rodar = (pedido, aoRodar) => pedir('rodar', pedido, aoRodar);
+export const rodar = (pedido, aoRodar) => trabalhando(pedir('rodar', pedido, aoRodar));

@@ -146,3 +146,11 @@ dialog { border: 5px solid #0000; border-image: url(../img/cx-forte.webp) 40 / 2
 .marco-anda { position: absolute; z-index: 3; left: -2%; top: 34%; width: 38%; pointer-events: none; } .marco-anda img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 3px #0006); }
 .marco-anda img { clip-path: polygon(8% 0, 60% 0, 92% 84%, 82% 90%, 54% 84%, 36% 84%, 26% 52%, 8% 38%); }
 @media (max-width: 720px) { .marco-anda { left: 2%; top: 12%; width: 30%; } }
+
+/* conquista nova: o carimbo de tinta pousa como um passarinho: chega de lado, freia e encosta; uma vez só */
+.novas li > :first-child { animation: tinta-pousa 0.85s ease-in-out 0.35s both; }
+.novas li:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.novas li:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes tinta-pousa { 0% { opacity: 0; transform: translate(-70px, -44px) rotate(-26deg) scale(1.15); } 45% { opacity: 1; transform: translate(-14px, -18px) rotate(12deg) scale(1.1); } 75% { transform: translate(0, 2px) scale(.93); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .novas li > :first-child { animation: none; } }
+.sem-movimento .novas li > :first-child { animation: none; }
