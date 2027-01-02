@@ -20,12 +20,19 @@ export function s(tag, attrs = {}, ...filhos) {
   return el;
 }
 
-let vivo;
+// A região de avisos do leitor de tela nasce com a página: se ela só surgisse no primeiro aviso, ele não seria lido.
+let vivo = document.getElementById('anuncio');
+if (!vivo) { vivo = h('div', { id: 'anuncio', class: 'visualmente-oculto', 'aria-live': 'polite' }); document.body.append(vivo); }
 export function anunciar(msg) {
-  vivo = vivo || document.getElementById('anuncio');
-  if (!vivo) return;
   vivo.textContent = '';
   setTimeout(() => { vivo.textContent = msg; }, 50);
+}
+
+// Ação sem volta: o primeiro clique só pergunta e quem confirma é outro clique, separado.
+// Duplo clique, toque duplo e tecla segurada contam como um clique só.
+export function cliqueSeparado() {
+  let ultimo = -1e9;
+  return e => { const colado = e.detail > 1 || e.timeStamp - ultimo < 600; ultimo = e.timeStamp; return !colado; };
 }
 
 export const limpar = el => {
