@@ -1,5 +1,7 @@
 // Starling.vec: uma missão inteira em tela focada.
 // Abertura (o caso e a ideia) → etapas → situação nova (transferência) → regra para o caderno → resultado e próxima missão.
+import { quadroCodigo } from './quadros.js';
+import { aindaFechada } from './cuidados.js';
 import { t, tx, L, nomeMundo } from './i18n.js';
 import { h, rico, ricoBlocos, fala, anunciar, limpar, cena, bicho } from './ui.js';
 import * as E from './estado.js';
@@ -18,9 +20,12 @@ const FALAS_OK = [
   () => L('Vale para qualquer banco vetorial, não só para este.', 'It holds for any vector database, not just this one.'),
 ];
 
+// Nas perguntas de resposta pronta, chutar até acertar não dá a marca máxima. Onde se monta, roda ou escreve, tentar faz parte e não conta.
+const RESPOSTA = ['escolha', 'multipla', 'classificar', 'ordenar', 'numero'];
+
 export function telaMissao(C, raiz, id) {
   const mi = C.missoes[id];
-  if (!mi || !liberada(C, id)) { location.hash = '#/'; return; }
+  if (!mi || !liberada(C, id)) { if (mi) aindaFechada(); location.replace('#/'); return; }
   const mundo = C.mundos[mi.mundo - 1], nn = String(mundo.numero).padStart(2, '0');
   const reg = E.missao(id);
   const passos = ['abertura', ...mi.etapas.map((_, i) => i), 'transf', 'regra'], total = passos.length;
@@ -59,7 +64,7 @@ export function telaMissao(C, raiz, id) {
   function exercicio(ex, transf, indice) {
     const x = montarExercicio(ex), lab = ['bancada', 'ceu', 'codigo'].includes(ex.tipo);
     const retorno = h('div', { class: 'retorno', hidden: true });
-    let pista = 0, demo = false, resolvido = false, certeza = null;
+    let chutes = 0, pista = 0, demo = false, resolvido = false, certeza = null;
     const n = ex.pistas.length;
     const certezaEl = lab ? null : h('fieldset', { class: 'certeza', hidden: true }, h('legend', {}, t('certeza')),
       [1, 2, 3].map(k => { const i = `cz-${k}`; return h('label', { for: i, class: 'cz' }, h('input', { type: 'radio', name: 'certeza', id: i, value: String(k), class: 'visualmente-oculto', onchange: () => { certeza = k; } }), h('span', {}, t(`certeza${k}`))); }));
@@ -73,12 +78,15 @@ export function telaMissao(C, raiz, id) {
       : ex.tipo === 'ceu' ? L('Cada medida é um traço. Olhe antes de gastar tinta.', 'Every measurement is a stroke. Look before you spend ink.')
       : ex.tipo === 'numero' ? L('Pode fazer a conta no canto do papel.', 'Feel free to do the sum in a corner of the paper.') : L('Sem pressa. Dá para tentar de novo.', 'No rush. You can try again.'));
 
+    // o raciocínio pronto; onde se escreve código, com a solução inteira, para ninguém ficar preso
+    const pronto = () => [ricoBlocos(ex.explica), ex.tipo === 'codigo' ? [quadroCodigo({ arquivo: ex.arquivo, codigo: ex.solucao }), h('p', {}, L('É a solução inteira. Leia linha por linha, leve para o editor e rode.', 'This is the whole solution. Read it line by line, take it to the editor and run it.'))] : null];
+    const copiar = () => (ex.tipo === 'codigo' ? h('p', {}, botao(L('Copiar para o editor', 'Copy to the editor'), 'tinta mini', () => { x.escrever(tx(ex.solucao)); anunciar(L('A solução está no editor.', 'The solution is in the editor.')); x.focar().focus(); })) : null);
     const rotDica = () => (pista < n ? `${t('pedirDica')} ${pista + 1}/${n + 1}` : t('exemplo'));
     const dica = k => h('div', { class: 'retorno-dica' }, h('b', {}, L(`Dica ${k + 1}: `, `Hint ${k + 1}: `)), rico(ex.pistas[k], 'span'));
     const caixaDicas = h('div', { class: 'dicas', role: 'status' }); retorno.before(caixaDicas);
     const bDica = botao(rotDica(), 'vazado', () => {
       if (pista < n) { caixaDicas.append(dica(pista)); pista++; bDica.textContent = rotDica(); }
-      else { demo = true; caixaDicas.append(h('div', { class: 'raciocinio' }, h('p', { class: 'rac-tit' }, t('exemplo')), ricoBlocos(ex.explica))); bDica.disabled = true; }
+      else { demo = true; caixaDicas.append(h('div', { class: 'raciocinio' }, h('p', { class: 'rac-tit' }, t('exemplo')), pronto(), copiar())); bDica.disabled = true; }
       mostrar(caixaDicas.lastElementChild);
     });
     const bVer = botao(t('verificar'), 'tinta', conferir);
@@ -87,7 +95,7 @@ export function telaMissao(C, raiz, id) {
 
     // sem internet o exercício de Python não prende ninguém: dá para ler o raciocínio e seguir, como quem viu o exemplo
     const semPython = () => h('p', {}, botao(L('Seguir sem rodar', 'Go on without running it'), 'vazado mini', () => { demo = true; E.registrarEtapa(id, indice, { pista, demo, transf }); x.travar(); resolvido = true;
-      retorno.className = 'retorno aviso'; limpar(retorno).append(h('p', { class: 'retorno-tit' }, t('exemplo')), ricoBlocos(ex.explica)); limpar(F.botoes).append(botao(t('seguir'), 'tinta', () => ir(passo + 1))); mostrar(retorno); }));
+      retorno.className = 'retorno aviso'; limpar(retorno).append(h('p', { class: 'retorno-tit' }, t('exemplo')), pronto()); limpar(F.botoes).append(botao(t('seguir'), 'tinta', () => ir(passo + 1))); mostrar(retorno); }));
     let conferindo = false;
     async function conferir() {
       if (resolvido || conferindo) return;
@@ -102,7 +110,7 @@ export function telaMissao(C, raiz, id) {
         resolvido = true; x.travar();
         if (certezaEl) { if (certeza) certezaEl.querySelectorAll('input').forEach(i => { i.disabled = true; }); else certezaEl.hidden = true; }
         const primeira = transf ? !reg.transf : !reg.etapas[indice];
-        E.registrarEtapa(id, indice, { pista, demo, transf });
+        E.registrarEtapa(id, indice, { pista, demo, transf, erro: chutes });
         if (primeira) { const g = (transf ? XP_TRANSF : XP_ETAPA) / (demo ? 2 : 1); xpGanho += g; E.ganharXp(g); }
         retorno.className = 'retorno ok';
         limpar(retorno).append(h('p', { class: 'retorno-tit' }, t('certo')), certeza === 3 ? h('p', { class: 'calibra' }, t('calibrou')) : null, r.porque ? rico(r.porque) : null, ricoBlocos(ex.explica));
@@ -110,6 +118,7 @@ export function telaMissao(C, raiz, id) {
         limpar(F.botoes).append(botao(t('seguir'), 'tinta', () => ir(passo + 1)));
         F.botoes.querySelector('button').focus({ preventScroll: true });
       } else {
+        if (RESPOSTA.includes(ex.tipo)) chutes++;
         E.registrarErro(id, r.detalhe || '');
         retorno.className = 'retorno nao';
         const dar = pista === 0;
