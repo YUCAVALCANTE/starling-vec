@@ -88,6 +88,7 @@ export function codigo(ex) {
   return {
     el: h('div', { class: 'cd' }, ex.fixo ? quadroCodigo({ arquivo: ex.fixo.arquivo, codigo: ex.fixo.codigo }) : null, h('div', { class: 'quadro q-editor' }, h('p', { class: 'q-tit' }, h('code', {}, tx(ex.arquivo)), h('small', {}, L('você escreve aqui', 'you write here'))), ed.el, h('div', { class: 'cd-pe' }, bRodar, estado)), painel),
     focar: () => ed.area, valores: () => ed.valor,
+    escrever(v) { if (ed.area.readOnly) return; ed.valor = v; ult = null; limpar(painel); espera(''); },
     recomecar: h('button', { type: 'button', class: 'btn vazado', onclick: () => { if (!ed.area.readOnly) { ed.valor = tx(ex.inicial); limpar(painel); espera(''); } } }, L('Recomeçar', 'Start over')),
     async conferir() {
       let r = ult?.casos ? ult : await executa();
